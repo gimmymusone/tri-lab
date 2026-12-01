@@ -53,20 +53,20 @@ let W=0,H=0,R=0,cx=0,cy=0,cur=0,rot=0,last=0,raf=0,seg=0;
 const pt=a=>{const r=a*Math.PI/180;return[cx+R*Math.cos(r),cy+R*Math.sin(r)]};
 const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
 
+const TAIL=.8;
 /* altezza della sezione = scheda + un tratto di scroll per ogni passo */
 function measure(){
   seg=Math.round(innerHeight*(phone()?.5:.62));
-  host.style.height=(ui.offsetHeight+seg*(N-1))+'px';
+  host.style.height=(ui.offsetHeight+seg*(N-1+TAIL))+'px'; /* TAIL: sosta in più sull'ultimo passo prima di passare alla sezione dopo */
 }
 /* dove deve stare la ruota in base allo scroll: ogni passo ha una sosta (la scheda resta ferma) e uno scatto */
 function target(){
   if(N<2)return 0;
-  const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0,range=host.offsetHeight-ui.offsetHeight;
-  const s=(range>0?clamp((top-r.top)/range,0,1):0)*(N-1),i=Math.min(N-2,Math.floor(s)),u=clamp((s-i-.22)/.56,0,1);
-  return i+u*u*(3-2*u);
+  const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0,range=host.offsetHeight-ui.offsetHeight-seg*TAIL;
+  return (range>0?clamp((top-r.top)/range,0,1):0)*(N-1); /* lineare: niente zone morte, lo scatto al passo lo fa snap() */
 }
 function goTo(k){
-  const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0,range=host.offsetHeight-ui.offsetHeight;
+  const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0,range=host.offsetHeight-ui.offsetHeight-seg*TAIL;
   scrollTo({top:scrollY+r.top-top+range*clamp(k,0,N-1)/Math.max(1,N-1),behavior:reduce?'auto':'smooth'});
 }
 
@@ -117,6 +117,17 @@ ui.addEventListener('keydown',e=>{
 });
 new ResizeObserver(layout).observe(stage);
 addEventListener('resize',measure);
+/* scatto al passo: appena lo scroll si ferma a metà tra due passi, la pagina va al passo successivo nella direzione in cui si stava scorrendo.
+   Così anche uno scroll minimo porta al passo dopo e la ruota non resta mai ferma a metà. */
+let lastY=scrollY,dir=1,snapT=0;
+function snap(){
+  const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0;
+  if(r.top>top+1||r.bottom<innerHeight-1)return;               /* solo mentre la sezione è ferma sullo schermo */
+  const s=target(),f=s-Math.floor(s);
+  if(f<.02||f>.98||s>=N-1)return;                               /* già su un passo */
+  goTo(dir>0?Math.ceil(s):Math.floor(s));
+}
+addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y>lastY?1:-1;lastY=y;clearTimeout(snapT);snapT=setTimeout(snap,110)},{passive:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();apply()});
 rot=target();cur=Math.round(rot);
 apply();layout();

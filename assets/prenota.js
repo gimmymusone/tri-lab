@@ -3,7 +3,7 @@
   var me=document.currentScript,SRC=(me&&me.src)||'',BASE=SRC.replace(/prenota\.js.*$/,'');
   var LEAD='https://form.3-lab.it/lead',TEL_RE=/^\+?[0-9]{8,15}$/;
   var l=document.createElement('link');l.rel='stylesheet';l.href=BASE+'prenota.css';document.head.appendChild(l);
-  if(!document.querySelector('link[href*="family=Inter"]')){var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap';document.head.appendChild(f)}
+  if(!document.querySelector('link[href*="fonts/fonts.css"]')){var f=document.createElement('link');f.rel='stylesheet';f.href=BASE+'fonts/fonts.css';document.head.appendChild(f)}
   var $=function(r,s){return r.querySelector(s)},$$=function(r,s){return [].slice.call(r.querySelectorAll(s))};
 
   /* ---- il modal: overlay + pannello (header, corpo, footer con azioni) ---- */

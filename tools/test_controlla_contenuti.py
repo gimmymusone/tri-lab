@@ -261,17 +261,16 @@ def jsonld_faq(qa):
 SEZIONI = [  # nuova home, in ordine di pagina
     ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. "
              "Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
-    ("servizi", "Cuciti su misura. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
+    ("servizi", "Prima le fondamenta. Poi tutto il resto. Implementazione AI in azienda con il company brain. Prima è navigazione alla cieca. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
                 "system. Gestionali automatizzati. Sito web. Business development e growth. "
                 "Contabilità manageriale controllo. Cos'è. A cosa serve. Come lo facciamo. Cosa ricevi. Per chi è. "
-                "Controllo: a ogni passo misuriamo il risultato e correggiamo la rotta. Non sai da dove partire? "
+                "Controllo: a ogni passo misuriamo il risultato e correggiamo la rotta. "
                 "Pianificazione strategica e organizzazione. Analisi di mercato e posizionamento. "
                 "Business model design. Piano economico-finanziario. "
                 "Costi reali per prodotto e cliente. Budget. Scostamenti"),
     ("come", "Il nostro framework A3"),
-    ("ai", "Qual è il ruolo dell'AI? AI agentica: esegue compiti, non solo risponde. Si istruisce. "
-           "Si adatta all'ecosistema aziendale. Si mette a disposizione del team. "
-           "Si usa come strumento di collaborazione avanzato. Chi aspetta continua a spendere ore preziose. "
+    ("ai", "Qual è il ruolo dell'AI? Sopra il company brain, l'AI agentica esegue i compiti ripetitivi. "
+           "Chi aspetta continua a spendere ore preziose. "
            "Scopri come lavora l'AI"),
     ("case", "Il nostro portfolio. Valentino Immobiliare"),
     ("chi", "economisti ingegnere gestionale"),
@@ -289,7 +288,7 @@ class NuovaHome(Base):
     def home(self, sezioni):
         import regole
         ids = " ".join('<i id="servizio-%s"></i>' % x for x in regole.SERVIZI_SLUG)
-        extra = {"servizi": ids + '<i class="sv-bg"></i><ul><li class="sv-card glass">c</li></ul>' + popup()}
+        extra = {"servizi": ids + '<i class="sv-bg"></i><div class="cb2-tabs"></div><div class="v5-vis"></div><ul class="cb-brs"></ul>' + popup()}
         corpo = "".join('<section id="%s"><p>%s</p>%s</section>' % (k, t, extra.get(k, ""))
                         for k, t in sezioni)
         self.scrivi("index.html", "<html><body>%s%s</body></html>" % (corpo, jsonld_faq(FAQ_QA)))
@@ -344,7 +343,8 @@ class NuovaHome(Base):
                        "Ti lasciamo metodo e strumenti per andare avanti",
                        "Dove vado? Come ci arrivo? Sto deviando?",
                        "Arriviamo. Discutiamo. Automatizziamo. Voi vincete.",
-                       "Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare"):
+                       "Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare",
+                       "Cuciti su misura", "Si mette a disposizione del team"):
             with self.subTest(vecchio=vecchio):
                 self.home(SEZIONI + [("vecchio", vecchio)])
                 self.assertTrue(any("vecchi" in e.regola for e in self.fallite_nuova_home()))

@@ -1,0 +1,28 @@
+/* Sezione «Cosa facciamo»: le cinque schede del company brain avanzano da sole ogni 7 secondi, come le storie.
+   Si fermano se il mouse è sopra la sezione, se la sezione non è sullo schermo o se sono aperti i dettagli; un clic sceglie la scheda.
+   Senza JavaScript resta leggibile la prima scheda e i tre servizi sotto. */
+(() => {
+const box = document.querySelector('#servizi .v5'); if (!box) return;
+const vis = box.querySelector('.v5-vis'), tabs = [...box.querySelectorAll('.v5-tabs button')], st = [...box.querySelectorAll('.cb2-st')], DUR = 7000;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k = 0, t0 = performance.now(), hold = false, seen = false, last = performance.now();
+const go = i => { k = i; t0 = performance.now(); vis.dataset.k = i;
+  tabs.forEach((t,j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+  st.forEach((s,j) => { s.classList.toggle('on', j === i); s.hidden = false; s.setAttribute('aria-hidden', j !== i); }); };
+tabs.forEach((t,i) => {
+  t.addEventListener('click', () => go(i));
+  t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); const n = (k + d + tabs.length) % tabs.length; go(n); tabs[n].focus(); });
+});
+box.addEventListener('mouseenter', () => hold = true); box.addEventListener('mouseleave', () => hold = false);
+box.addEventListener('focusin', () => hold = true); box.addEventListener('focusout', () => hold = false);
+new IntersectionObserver(es => { seen = es[0].isIntersecting; }, {threshold:.35}).observe(box);
+const f = t => { const dt = t - last; last = t; if (hold || !seen || reduce || box.querySelector('.cb2-st.on .cb-det[open]')) t0 += dt;
+  const p = Math.min(1, (t - t0) / DUR);
+  tabs.forEach((x,j) => x.querySelector('b').style.transform = 'scaleX('+(j < k ? 1 : j === k ? p : 0)+')');
+  if (p >= 1) go((k + 1) % tabs.length); requestAnimationFrame(f); };
+go(0); requestAnimationFrame(f);
+/* i tre servizi entrano quando la parte arriva sullo schermo */
+const open = document.querySelector('#servizi .cb-open');
+if (open) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.3}); io.observe(open); }
+})();
