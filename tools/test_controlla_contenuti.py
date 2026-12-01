@@ -259,13 +259,8 @@ def jsonld_faq(qa):
 
 
 SEZIONI = [  # nuova home, in ordine di pagina
-    ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. Uniamo ingegneria, rigore economico e "
-             "AI agentica per costruire le proporzioni strutturali perfette con cui scalare. "
-             "Arriviamo. Discutiamo. Automatizziamo. Voi vincete. Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
-    ("cosa", "Cosa facciamo. 01 Analizziamo i tuoi dati. 02 Ti aiutiamo a decidere dove portare la tua azienda. "
-             "03 Costruiamo con te il sistema per arrivarci. "
-             "04 Ti forniamo la bussola per accorgerti subito quando stai deviando. "
-             "Dove vado? Come ci arrivo? Sto deviando?"),
+    ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. "
+             "Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
     ("servizi", "Cuciti su misura. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
                 "system. Gestionali automatizzati. Sito web. Business development e growth. "
                 "Contabilità manageriale controllo. Cos'è. A cosa serve. Come lo facciamo. Cosa ricevi. Per chi è. "
@@ -333,12 +328,12 @@ class NuovaHome(Base):
 
     def test_sezioni_in_ordine_sbagliato_falliscono(self):
         s = list(SEZIONI)
-        s[2], s[3] = s[3], s[2]  # A3 prima dei servizi
+        s[1], s[2] = s[2], s[1]  # A3 prima dei servizi
         self.home(s)
         self.assertTrue(any("ordine" in e.regola for e in self.fallite_nuova_home()))
 
     def test_sezione_mancante_fallisce(self):
-        for chiave in ("faq", "servizi", "come", "cosa", "ai"):
+        for chiave in ("faq", "servizi", "come", "ai"):
             with self.subTest(chiave=chiave):
                 self.home([x for x in SEZIONI if x[0] != chiave])
                 self.assertTrue(self.fallite_nuova_home())
@@ -346,7 +341,10 @@ class NuovaHome(Base):
     def test_testi_vecchi_fanno_fallire(self):
         for vecchio in ("L'AI è il motore, non un'app", "Dove la geometria incontra il business",
                        "Servizi su misura, uno alla volta", "Sistemi che lavorano per loro",
-                       "Ti lasciamo metodo e strumenti per andare avanti"):
+                       "Ti lasciamo metodo e strumenti per andare avanti",
+                       "Dove vado? Come ci arrivo? Sto deviando?",
+                       "Arriviamo. Discutiamo. Automatizziamo. Voi vincete.",
+                       "Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare"):
             with self.subTest(vecchio=vecchio):
                 self.home(SEZIONI + [("vecchio", vecchio)])
                 self.assertTrue(any("vecchi" in e.regola for e in self.fallite_nuova_home()))

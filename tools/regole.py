@@ -37,6 +37,7 @@ PRESENZA = [
            ["Processo", "Il nostro framework A3",
             "Il contesto", "Situazione attuale", "Cause radice", "La soluzione", "Piano d'azione",
             "Standard e crescita"], attiva=True),
+    Regola("home: framework A3 a ruota (elenco leggibile anche senza JavaScript)", HOME, "classi", ["cf-host", "cfl"], attiva=True),
     Regola("home: i 6 kicker inglesi del framework A3", HOME, "contiene",
            ["Background", "Current Situation", "Analysis", "Countermeasure", "Plan", "Standardize"], attiva=True),
     Regola("home: vecchio «Come lavoriamo» a 4 tappe assente", HOME, "assente",
@@ -75,31 +76,23 @@ PRESENZA = [
 # ogni ticket ha attivato le sue (attiva=True) quando ha costruito l'elemento.
 NUOVA_HOME = [
     # ticket 03 — hero
-    Regola("nuova home: hero, sottotitolo e slogan", HOME, "contiene",
-           ["Ingegneria, economia ed AI agentica per scalare senza caos",
-            "Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare",
+    Regola("nuova home: hero, titolo", HOME, "contiene",
+           ["Ingegneria, economia ed AI agentica per scalare senza caos"], attiva=True),
+    Regola("nuova home: hero senza i vecchi sottotitolo e slogan", HOME, "assente",
+           ["Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare",
             "Arriviamo. Discutiamo. Automatizziamo. Voi vincete."], attiva=True),
     Regola("nuova home: sottotitolo hero vecchio assente", HOME, "assente",
            ["Dove la geometria incontra il business"], attiva=True),
     Regola("nuova home: secondo bottone hero verso Cosa facciamo, «Il nostro processo» non esiste più", HOME, "assente",
            ["Il nostro processo"], attiva=True),
     # ticket 13 — ritocchi copy
-    Regola("nuova home: cosa facciamo, 4 righe nell'ordine con «Analizziamo i tuoi dati» al numero 01", HOME, "ordine",
-           ["Cosa facciamo", "01 Analizziamo i tuoi dati", "02 Ti aiutiamo a decidere dove portare la tua azienda",
-            "03 Costruiamo con te il sistema per arrivarci",
-            "04 Ti forniamo la bussola per accorgerti subito quando stai deviando"], attiva=True),
     Regola("nuova home: titolo Servizi «Cuciti su misura»", HOME, "contiene", ["Cuciti su misura"], attiva=True),
     Regola("nuova home: titolo Servizi vecchio assente", HOME, "assente", ["Servizi su misura, uno alla volta"], attiva=True),
     Regola("nuova home: titolo case study «Il nostro portfolio»", HOME, "contiene", ["Il nostro portfolio"], attiva=True),
     Regola("nuova home: titolo case study vecchio assente", HOME, "assente", ["Sistemi che lavorano per loro"], attiva=True),
-    # ticket 04 — cosa facciamo
-    Regola("nuova home: cosa facciamo in tre mosse", HOME, "contiene",
-           ["Analizziamo i tuoi dati", "ti aiutiamo a decidere dove portare la tua azienda",
-            "costruiamo con te il sistema per arrivarci",
-            "ti forniamo la bussola per accorgerti subito quando stai deviando"], attiva=True),
-    # ticket 05 — processo
-    Regola("nuova home: cosa facciamo assorbe il processo (Piano, Execution, Bussola)", HOME, "contiene",
-           ["Dove vado?", "Come ci arrivo?", "Sto deviando?"], attiva=True),
+    # «Cosa facciamo» a 4 passi non esiste più: l'ha assorbito il framework A3 (ruota che segue lo scroll)
+    Regola("nuova home: vecchio «Cosa facciamo» a 4 passi assente (assorbito dal framework A3)", HOME, "assente",
+           ["Dove vado?", "Come ci arrivo?", "Sto deviando?", "Analizziamo i tuoi dati"], attiva=True),
     Regola("nuova home: sezione processo a schede separata assente", HOME, "assente",
            ["Tutto ciò che ti serve per pianificare, creare, scalare e misurare"], attiva=True),
     # ticket 06 — servizi
@@ -117,7 +110,7 @@ NUOVA_HOME = [
            ["Pianificazione strategica e organizzazione", "Analisi di mercato e posizionamento",
             "Business model design", "Piano economico-finanziario"], attiva=True),
     Regola("nuova home: Contabilità manageriale con le 3 componenti", HOME, "contiene",
-           ["Costi reali per prodotto e cliente", "Budget", "Scostamenti"], attiva=True),
+           ["Costi reali", "Budget", "Scostament"], attiva=True),  # prima «Costi reali per prodotto e cliente» passava solo grazie al vecchio passo 04 di «Cosa facciamo»: nel popup la frase non c'è
     Regola("nuova home: etichette di fase sui servizi", HOME, "contiene",
            ["pianificazione", "esecuzione", "controllo"], attiva=True),
     Regola("nuova home: servizi con ancora diretta #servizio-*", HOME, "id",
@@ -151,7 +144,7 @@ NUOVA_HOME = [
             "E se dopo il lavoro non ho una persona che gestisce gli strumenti?"], attiva=True),
     # ticket 10 — ordine complessivo delle sezioni
     Regola("nuova home: ordine delle sezioni", HOME, "ordine",
-           ["Ingegneria, economia ed AI agentica", "Analizziamo i tuoi dati",
+           ["Ingegneria, economia ed AI agentica",
             "Automazioni agentiche", "Il nostro framework A3", "Qual è il ruolo dell'AI?", "Valentino Immobiliare",
             "ingegnere gestionale", "Hai ancora domande?", "30 minuti"], attiva=True),
 ]
