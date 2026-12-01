@@ -1,5 +1,4 @@
-/* Popup in stile «modal» (overlay + pannello su desktop, drawer su mobile): prenotazione call conoscitiva (stessa su ogni pagina)
-   e benvenuto «Per chi lavori?» (solo home, dopo il loader). Invio al Worker form.3-lab.it/lead. */
+/* Popup in stile «modal» (overlay + pannello su desktop, drawer su mobile): prenotazione call conoscitiva (stessa su ogni pagina). Invio al Worker form.3-lab.it/lead. */
 (function(){
   var me=document.currentScript,SRC=(me&&me.src)||'',BASE=SRC.replace(/prenota\.js.*$/,'');
   var LEAD='https://form.3-lab.it/lead',TEL_RE=/^\+?[0-9]{8,15}$/;
@@ -88,22 +87,4 @@
     var h=a.getAttribute('href')||'';
     if(a.hasAttribute('data-prenota')||(/#contact$/.test(h)&&/prenota/i.test(a.textContent))){e.preventDefault();window.apriPrenota()}
   });
-
-  /* ---------- benvenuto (solo home): settore + email facoltativa ---------- */
-  if(!(me&&me.hasAttribute('data-benvenuto')))return;
-  var SETT=[['produzione','Produzione e manifattura'],['servizi','Servizi professionali'],['medici','Studi medici e sanità'],['ristorazione','Ristorazione e ospitalità'],['commercio','Commercio e negozi'],['edilizia','Edilizia e impianti'],['generale','Altro / non so']];
-  function benvenuto(){
-    try{if(localStorage.getItem('per-scelto'))return}catch(x){}
-    var W=modal('pr-wel','Per chi lavori?','Il nostro metodo è sempre lo stesso, ma i servizi cambiano in base a chi abbiamo davanti. Dicci in che settore lavori: ti mostriamo solo ciò che ti serve, con gli esempi più vicini a te.',
-      '<div class="pr-chips">'+SETT.map(function(s){return '<button class="pr-chip" type="button" data-k="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>',
-      '<button type="button" class="pr-btn s" data-skip>Salta</button>');
-    var ov=W.ov;
-    W.onclose=function(){try{localStorage.setItem('per-scelto','1')}catch(x){}};
-    $$(ov,'.pr-chip').forEach(function(c){c.addEventListener('click',function(){if(window.perSet)window.perSet(c.dataset.k);W.close()})});   // un clic e si vede il sito
-    $(ov,'[data-skip]').addEventListener('click',W.close);
-    W.open();
-  }
-  function quandoCaricato(){var n=0,t=setInterval(function(){if(window.__lfDone||++n>60){clearInterval(t);setTimeout(benvenuto,700)}},300)}
-  if(/[?&]solo/.test(location.search))return;
-  if(document.readyState==='complete')quandoCaricato();else addEventListener('load',quandoCaricato);
 })();
