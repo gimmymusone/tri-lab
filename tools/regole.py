@@ -34,7 +34,7 @@ PRESENZA = [
     Regola("home: CTA call conoscitiva", HOME, "contiene", ["Prenota una call conoscitiva"], attiva=True),
     # spec nuovo sito: home: come lavoriamo, AI
     Regola("home: modo di lavorare, i 6 step del framework A3 nell'ordine", HOME, "ordine",
-           ["Processo", "Il nostro framework A3",
+           ["Il nostro modo di lavorare", "L'approccio al problem solving", "Framework A3",
             "Il contesto", "Situazione attuale", "Cause radice", "La soluzione", "Piano d'azione",
             "Standard e crescita"], attiva=True),
     Regola("home: i 6 kicker inglesi del framework A3", HOME, "contiene",
@@ -45,7 +45,7 @@ PRESENZA = [
            ["prima su di noi", "Tappe del nostro modo di lavorare"], attiva=True),
     Regola("home: sezione AI con rimando a /ai", HOME, "link", [AI], attiva=True),
     # spec nuovo sito: home: case study, autonomia, CTA, contatti
-    Regola("home: 3 progetti in evidenza", HOME, "contiene", ["3Card", "Salzillo Costruzioni", "Dott. Musone", "L&A Impianti", "Gestionale L&A", "Valentino Immobiliare", "Pivot", "OrientaCampus"], attiva=True),
+    Regola("home: 3 progetti in evidenza", HOME, "contiene", ["Valentino Immobiliare", "OrientaCampus", "Medico Musone"], attiva=True),
     Regola("home: rimando a /case-study", HOME, "link", [CASE], attiva=True),
     Regola("home: competenze dei soci", HOME, "contiene",
            ["economisti", "ingegnere gestionale", "Step del framework A3, applicati a ogni progetto"], attiva=True),
@@ -65,7 +65,9 @@ PRESENZA = [
            ["Agente AI", "company brain", "AI operating system", "Prenota una call conoscitiva"], attiva=True),
     # spec nuovo sito: /case-study
     Regola("/case-study: 5 progetti", CASE, "contiene", PROGETTI, attiva=True),
-    Regola("/case-study: progetti nell'ordine scelto da Andrea (19/10, Valentino sempre ultimo)", CASE, "ordine", ["OrientaCampus", "L&A Impianti", "Salzillo Costruzioni", "Medico Musone", "Valentino Immobiliare"], attiva=True),
+    Regola("/case-study: progetti nell'ordine scelto da Andrea (16/10)", CASE, "ordine", ["Valentino Immobiliare", "OrientaCampus", "Medico Musone", "Salzillo Costruzioni", "L&A Impianti"], attiva=True),
+    Regola("/case-study: dogfooding e competenze", CASE, "contiene",
+           ["prima su di noi", "economisti", "ingegnere gestionale"], attiva=True),
     Regola("/case-study: CSS condiviso", CASE, "link", ["assets/pilastro.css"], attiva=True),
     Regola("/case-study: CTA call conoscitiva", CASE, "contiene", ["Prenota una call conoscitiva"], attiva=True),
 ]
@@ -78,7 +80,7 @@ NUOVA_HOME = [
     Regola("nuova home: hero, sottotitolo e slogan", HOME, "contiene",
            ["Ingegneria, economia ed AI agentica per scalare senza caos",
             "Uniamo ingegneria, rigore economico e AI agentica per costruire le proporzioni strutturali perfette con cui scalare",
-            "Arriviamo. Discutiamo. Automatizziamo. Voi vincete."], attiva=True),
+            "Il metodo delle grandi aziende, alla portata di una PMI"], attiva=True),
     Regola("nuova home: sottotitolo hero vecchio assente", HOME, "assente",
            ["Dove la geometria incontra il business"], attiva=True),
     Regola("nuova home: secondo bottone hero verso Cosa facciamo, «Il nostro processo» non esiste più", HOME, "assente",
@@ -152,7 +154,7 @@ NUOVA_HOME = [
     # ticket 10 — ordine complessivo delle sezioni
     Regola("nuova home: ordine delle sezioni", HOME, "ordine",
            ["Ingegneria, economia ed AI agentica", "Analizziamo i tuoi dati",
-            "Automazioni agentiche", "Il nostro framework A3", "Qual è il ruolo dell'AI?", "Valentino Immobiliare",
+            "Automazioni agentiche", "Il nostro modo di lavorare", "Qual è il ruolo dell'AI?", "Valentino Immobiliare",
             "ingegnere gestionale", "Hai ancora domande?", "30 minuti"], attiva=True),
 ]
 
