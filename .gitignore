@@ -1,4 +1,1 @@
 .DS_Store
-
-# cache Python degli script in tools/
-__pycache__/

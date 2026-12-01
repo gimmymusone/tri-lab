@@ -14,7 +14,6 @@ Sito statico (HTML/CSS/JS, GSAP + Three.js da CDN), hosting GitHub Pages.
 - `Anteprime/web/` — video anteprima dei siti realizzati
 - `ChiSiamo/` — foto del team
 - `_riuso/` — markup, CSS e JS tolti dalla home; non fa parte del sito, `robots.txt` lo esclude dai motori di ricerca
-  - `_riuso/SERVIZI-descrizioni-complete-prima-dello-snellimento.md` — testo integrale delle 7 schede servizio com'erano il 30/11/2026; il sito intero di quel giorno è il tag `sito-pre-snellimento-2026-11-30`
 - `sitemap.xml`, `robots.txt` — solo le 3 pagine (home, ai, case-study)
 
 ## Controllo dei contenuti

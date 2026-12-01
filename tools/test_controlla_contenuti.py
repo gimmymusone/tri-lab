@@ -261,7 +261,7 @@ def jsonld_faq(qa):
 SEZIONI = [  # nuova home, in ordine di pagina
     ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. Uniamo ingegneria, rigore economico e "
              "AI agentica per costruire le proporzioni strutturali perfette con cui scalare. "
-             "Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
+             "Arriviamo. Discutiamo. Automatizziamo. Voi vincete. Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
     ("cosa", "Cosa facciamo. 01 Analizziamo i tuoi dati. 02 Ti aiutiamo a decidere dove portare la tua azienda. "
              "03 Costruiamo con te il sistema per arrivarci. "
              "04 Ti forniamo la bussola per accorgerti subito quando stai deviando. "
@@ -273,7 +273,7 @@ SEZIONI = [  # nuova home, in ordine di pagina
                 "Pianificazione strategica e organizzazione. Analisi di mercato e posizionamento. "
                 "Business model design. Piano economico-finanziario. "
                 "Costi reali per prodotto e cliente. Budget. Scostamenti"),
-    ("come", "Il nostro modo di lavorare"),
+    ("come", "Il nostro framework A3"),
     ("ai", "Qual è il ruolo dell'AI? AI agentica: esegue compiti, non solo risponde. Si istruisce. "
            "Si adatta all'ecosistema aziendale. Si mette a disposizione del team. "
            "Si usa come strumento di collaborazione avanzato. Chi aspetta continua a spendere ore preziose. "
