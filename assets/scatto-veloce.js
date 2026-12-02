@@ -6,7 +6,7 @@
 const FAST=600,WIN=140;
 let log=[],lock=0,last=0,prev=0,inside=null;
 const fermo=h=>{if(!h)return false;const r=h.getBoundingClientRect();return r.top<innerHeight*.15&&r.bottom>innerHeight*.85};
-const sezione=()=>['cf','pf'].map(i=>document.getElementById(i)).find(fermo)||null;
+const sezione=()=>['cf','pf'].map(i=>document.getElementById(i)).find(h=>fermo(h)&&!h.classList.contains('statico'))||null;
 addEventListener('wheel',e=>{
   const now=performance.now();
   if(now-prev>160)inside=sezione(); /* conta solo un gesto iniziato a sezione già ferma: l'inerzia che arriva da sopra non la fa saltare */

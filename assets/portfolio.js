@@ -10,6 +10,11 @@ const stage=host.querySelector('.pf-stage'),ui=host.querySelector('.pf'),
 const N=meds.length;if(!N||N!==cards.length)return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=()=>matchMedia('(max-width:760px)').matches;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),rad=d=>d*Math.PI/180;
+if(phone()){   // telefono: niente ruota né sezione ferma, ogni scheda ha la sua anteprima sopra
+  cards.forEach((c,k)=>c.prepend(meds[k]));host.classList.add('statico');
+  meds.forEach(m=>{const v=m.querySelector('video');if(v&&!reduce)v.autoplay=true});
+  return;
+}
 host.classList.add('on');
 const vids=meds.map(m=>m.querySelector('video'));
 const TAIL=.8;   // sosta in più sull'ultimo progetto prima della sezione dopo

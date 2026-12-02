@@ -38,7 +38,18 @@
   .v5-tabs button.on .cb-n{display:block;margin-bottom:3px}
   .v5-tabs button i{margin:10px 0 0;width:100%}
   .cb-v5 .v5-body{display:flex;flex-direction:column;gap:20px}
-  .cb2-tx{position:relative} /* sul telefono prima il disegno, così l'animazione si vede appena si tocca il passo */
+  /* sul telefono: passi, disegno e un solo tasto; i testi dei cinque passi stanno nell'elenco numerato */
+  .cb2-tx{display:none}
+  .cb-flusso{display:block;margin-top:-6px}
+  .cb-flusso summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font:600 15px/1.2 var(--f-sans);cursor:pointer}
+  .cb-flusso summary::-webkit-details-marker{display:none}
+  .cb-flusso summary::after{content:"+";font-size:22px;color:var(--volt);transition:transform .25s}
+  .cb-flusso[open] summary::after{transform:rotate(45deg)}
+  .cb-flusso ol{counter-reset:p;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .cb-flusso li{counter-increment:p;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid #eceef5;font:500 15px/1.35 var(--f-sans);color:var(--ink)}
+  .cb-flusso li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef0f6;font:700 13px var(--f-mono);color:var(--navy)}
+  .cb-flusso li.on{border-color:var(--volt)}
+  .cb-flusso li.on::before{background:var(--volt)}
   .cb2-st:not(.on){position:absolute;left:0;right:0;top:0} /* l'altezza è quella della scheda attiva, non della più lunga */
   .cb-h{font-size:27px;margin:0 0 8px}
   .cb-d{font-size:15.5px}
@@ -115,4 +126,17 @@
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:12px;padding-top:28px}
   .foot-bottom .t-mono{color:#55576f;font-size:12px;line-height:1.7}
   .foot-bottom a{white-space:nowrap;color:var(--ink)}
+}
+@media(max-width:760px){
+  .cf-stage{height:190px}
+  .cf-ticks,.cf-n span{display:none}
+  .cf-band{stroke-width:30}
+  .cf-n b{font-size:14px}.cf-n.on b{font-size:19px}
+  .cf-mq{left:calc(var(--xa,140px) + 30px)}
+  .cf-mq p{font-size:29px}
+}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
+  .stat .n{font-size:27px;white-space:nowrap}
+  .stat .l{display:none}
 }

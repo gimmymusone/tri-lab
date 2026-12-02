@@ -72,8 +72,8 @@ function goTo(k){
 
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
-  const pm=phone(),xa=pm?W*.47:W-44;           /* xa: dove sta il passo attivo, in orizzontale */
-  R=pm?H*.39:Math.min(H*.43,xa);cx=xa-R;cy=H/2;   /* il raggio lascia posto a fascia e tacche: niente taglio in alto e in basso */
+  const pm=phone(),xa=pm?Math.min(150,W*.36):W-44;           /* xa: dove sta il passo attivo, in orizzontale */
+  R=pm?H*.52:Math.min(H*.43,xa);cx=xa-R;cy=H/2;   /* il raggio lascia posto a fascia e tacche: niente taglio in alto e in basso */
   ui.style.setProperty('--xa',xa+'px');
   ui.style.setProperty('--ch',pm?'auto':Math.ceil(2*R*Math.sin((N-1)/2*Y*Math.PI/180)+96)+'px'); /* la scheda è alta quanto serve per stare davanti a tutti i passi */
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);
@@ -85,16 +85,16 @@ function layout(){
   measure();apply();draw();
 }
 function draw(){
-  const A=(rot-(N-1)/2)*Y;
+  const pm=phone(),sp=pm?50:SP,A=pm?16:(rot-(N-1)/2)*Y; /* telefono: il passo attivo resta fermo, sopra si vede solo il precedente */
   ui.style.setProperty('--dy',(R*Math.sin(A*Math.PI/180)).toFixed(1)+'px');
   ui.style.setProperty('--lo',Math.max(0,1-Math.abs(rot-Math.round(rot))*2.6).toFixed(2)); /* la linea guida sparisce mentre la ruota gira e si riaggancia al passo nuovo */
   ui.style.setProperty('--lg',(W-(cx+R*Math.cos(A*Math.PI/180))-7).toFixed(1)+'px'); /* distanza dal passo attivo al bordo della ruota */
   nodes.forEach((n,k)=>{
-    const a=(k-rot)*SP+A,r=a*Math.PI/180,x=cx+R*Math.cos(r),y=cy+R*Math.sin(r),near=1-Math.min(1,Math.abs(k-rot)),vis=clamp((74-Math.abs(a))/14,0,1);
+    const d=k-rot,a=d*sp+A,r=a*Math.PI/180,x=cx+R*Math.cos(r),y=cy+R*Math.sin(r),near=1-Math.min(1,Math.abs(d)),vis=pm?clamp(d>0?1-d*2.5:(d+1.6)/.6,0,1):clamp((74-Math.abs(a))/14,0,1);
     n.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-100%,-50%) translateX(7px) scale('+(1+.14*near).toFixed(3)+')';
     n.style.opacity=vis.toFixed(2);n.style.pointerEvents=vis>.4?'':'none';
   });
-  if(rot>.02){const[x1,y1]=pt(Math.max(A-rot*SP,-100)),[x2,y2]=pt(A);arc.setAttribute('d','M'+x1+' '+y1+' A'+R+' '+R+' 0 0 1 '+x2+' '+y2);arc.style.opacity=1}else arc.style.opacity=0;
+  if(rot>.02){const[x1,y1]=pt(Math.max(A-rot*sp,pm?A-sp:-100)),[x2,y2]=pt(A);arc.setAttribute('d','M'+x1+' '+y1+' A'+R+' '+R+' 0 0 1 '+x2+' '+y2);arc.style.opacity=1}else arc.style.opacity=0;
   ticks.setAttribute('transform','rotate('+(A-rot*SP).toFixed(2)+' '+cx+' '+cy+')');
 }
 function apply(){

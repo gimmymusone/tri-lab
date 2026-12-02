@@ -56,3 +56,17 @@
 
 #case-study .sec-head{margin-bottom:12px}
 @media(min-width:761px){#case-study .sec-head{position:relative;z-index:1}.pf-host.on{margin-top:min(0px,calc((580px - 100svh)/2))}}
+
+/* telefono: schede ferme, tutte con la stessa struttura e gli stessi caratteri */
+.solo-tel{display:none}
+@media(max-width:760px){
+  .solo-tel{display:inline}
+  .pf-host.statico .pf-cards{gap:18px}
+  .pf-host.statico .pf-card{gap:12px;padding:14px 16px 20px}
+  .pf-host.statico .pf-m{position:relative;width:100%;aspect-ratio:16/10}
+  .pf-host.statico .pf-name{font-size:28px}
+  .pf-host.statico .pf-k{display:block;margin:-6px 0 0;font-size:12px}
+  .pf-host.statico .pf-d{font-size:15px}
+  .pf-host.statico .pf-ch{display:flex}
+  .pf-host.statico .pf-go{margin-top:auto}
+}
