@@ -33,10 +33,10 @@
 .cb-blind em{font:italic 400 1.2em var(--f-serif);color:#c8322b}
 .cb-open.in .cb-blind{opacity:1;transform:none}
 .cb-fork{display:block;width:100%;height:96px;margin:18px 0 0;fill:none;stroke:var(--volt);stroke-width:3;overflow:visible}
-.cb-fork path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1) .4s}
+.cb-fork path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
 .cb-open.in .cb-fork path{stroke-dashoffset:0}
 .cb-brs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cb-br{opacity:0;transform:translateY(34px) scale(.96);transition:opacity .6s calc(1.3s + var(--i)*.12s),transform .7s cubic-bezier(.2,.8,.2,1) calc(1.3s + var(--i)*.12s)}
+.cb-br{opacity:0;transform:translateY(34px) scale(.96);transition:opacity .45s calc(.15s + var(--i)*.08s),transform .5s cubic-bezier(.2,.8,.2,1) calc(.15s + var(--i)*.08s)}
 .cb-open.in .cb-br{opacity:1;transform:none}
 .cb-br a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;padding:22px;border-radius:24px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid #fff;box-shadow:0 18px 40px -24px rgba(43,45,81,.45);transition:transform .3s,box-shadow .3s}
 .cb-br a::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 5px rgba(25,230,124,.2)}
@@ -93,7 +93,6 @@
 .sw-v{display:none}
 .sw-svg [data-f]{transition:opacity .5s ease .1s}
 .sw-svg .off{opacity:0!important;pointer-events:none;transition-delay:0s}.sw-pulse.off{animation:none}
-.sw-svg [data-f="4"].off,.sw-svg [data-f="5"].off{opacity:.14!important;filter:grayscale(1)}
 .sw-lane{fill:#f4f5fa;stroke:#eaecf4}
 .sw-l0{fill:#f3f4fa}.sw-l1{fill:#f1f3f9}.sw-l2{fill:#eff1f8}
 .sw-ln{font:600 12.5px var(--f-sans);fill:var(--navy);letter-spacing:.01em}
@@ -127,3 +126,37 @@
   .sw-vis{padding:12px;border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){.sw-tok{display:none}}
+
+/* cervello del Company Brain: solo contorno e venature verdi */
+.cb-brain{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;fill:none;stroke:#12c96a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sec-pill .cb-brain{width:19px;height:19px;vertical-align:middle}
+.sw-brain-ic{fill:none;stroke:var(--volt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sw-bt{font-size:15px}
+.sw-kn{fill:#4f6bff;filter:drop-shadow(0 0 4px rgba(79,107,255,.8))}
+.sw-vis:is([data-k="3"],[data-k="4"]) .sw-tok{display:none} /* col brain si muove un pallino solo, quello della conoscenza */
+.sw-src{fill:#fff;stroke:var(--navy);stroke-width:1.6}
+/* senza company brain il disegno sta al centro del riquadro: di brain e avvisi non si intravede niente */
+.sw-main{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sw-h .sw-main{transform:translateY(0)}
+.sw-vis:is([data-k="0"],[data-k="1"],[data-k="2"]) .sw-h .sw-main{transform:translateY(45px)}
+.sw-vis[data-k="3"] .sw-h .sw-main{transform:translateY(20px)}
+/* 02 · redesign: parte dal disegno di prima, i tempi cambiano uno dopo l'altro */
+.sw-vis.prima .sw-task [data-f]{transition-delay:var(--d)}
+.sw-vis.prima .sw-task .sw-box{transition-delay:var(--d)}
+.sw-vis.prima .sw-task [data-f="2"]{transform-box:fill-box;transform-origin:center;animation:sw-pop .6s var(--d) cubic-bezier(.2,1.6,.4,1) backwards}
+.sw-vis.prima .sw-bar{transition-delay:.5s;transition-duration:2.4s}
+.sw-vis.vista .sw-bar{transition:none}
+@keyframes sw-pop{from{transform:scale(.3);opacity:0}}
+/* 03 · responsabili: i pop-up compaiono uno dopo l'altro */
+.sw-pop{transform-box:fill-box;transform-origin:left center}
+.sw-vis[data-k="2"] .sw-pop{animation:sw-pop .55s var(--d) cubic-bezier(.2,1.6,.4,1) backwards}
+.sw-pill{fill:#fff;stroke:var(--volt);stroke-width:1.6;filter:drop-shadow(0 8px 12px rgba(43,45,81,.16))}
+.sw-pn{font:700 12.5px var(--f-sans);fill:var(--ink)}.sw-pr{font:500 10px var(--f-mono);fill:#6b6d86}
+/* 05 · un solo avviso, con la decisione */
+.sw-vis[data-k="4"] .sw-bad .sw-flag{stroke:#f08a24;stroke-width:2.5}
+.sw-card{fill:#fff;stroke:#f3c99a;stroke-width:1.4;filter:drop-shadow(0 10px 14px rgba(240,138,36,.18))}
+.sw-dot{fill:#f08a24}.sw-bang{font:800 17px var(--f-sans);fill:#fff}
+.sw-at{font:700 13px var(--f-sans);fill:var(--ink)}.sw-as{font:500 11.5px var(--f-sans);fill:#6b6d86}
+.sw-go{fill:var(--navy)}.sw-got{font:600 11.5px var(--f-sans);fill:#fff}
+.sw-no{fill:#fff;stroke:#d4d7e4}.sw-not{font:600 11.5px var(--f-sans);fill:var(--ink)}
+@media(prefers-reduced-motion:reduce){.sw-kn{display:none}}

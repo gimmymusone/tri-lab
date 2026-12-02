@@ -7,10 +7,17 @@ const vis = box.querySelector('.v5-vis'), tabs = [...box.querySelectorAll('.v5-t
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let k = 0, t0 = performance.now(), hold = false, seen = false, last = performance.now();
 /* disegno a corsie: data-f = compare dalla scheda f, data-u = resta fino alla scheda u (1–5); l'ordine corre più veloce dopo il redesign */
-const parts = [...vis.querySelectorAll('[data-f]')], runs = [...vis.querySelectorAll('animateMotion')];
+const parts = [...vis.querySelectorAll('[data-f]')], route = [...vis.querySelectorAll('.sw-tok animateMotion')], days = [...vis.querySelectorAll('.sw-okb')];
+/* 02: il totale scende da 11 a 4 giorni insieme alla barra */
+let cnt = [], visto = false;
+const count = on => { cnt.forEach(clearTimeout); const put = n => days.forEach(d => d.textContent = n + ' giorni');
+  put(on ? 11 : 4); cnt = on ? [10,9,8,7,6,5,4].map((n,j) => setTimeout(() => put(n), 700 + j*320)) : []; };
 const go = i => { k = i; t0 = performance.now(); vis.dataset.k = i;
   parts.forEach(e => e.classList.toggle('off', !(i + 1 >= +e.dataset.f && (!e.dataset.u || i + 1 <= +e.dataset.u))));
-  runs.forEach(a => a.setAttribute('dur', i ? '3.2s' : '8s'));
+  route.forEach(a => a.setAttribute('dur', i ? '3.2s' : '8s'));
+  const prima = i === 1 && !visto && !reduce;
+  if (i === 1) visto = true; else if (visto) vis.classList.add('vista');
+  vis.classList.toggle('prima', prima); count(prima);
   tabs.forEach((t,j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
   st.forEach((s,j) => { s.classList.toggle('on', j === i); s.hidden = false; s.setAttribute('aria-hidden', j !== i); }); };
 tabs.forEach((t,i) => {
@@ -28,5 +35,5 @@ const f = t => { const dt = t - last; last = t; if (hold || !seen || reduce || b
 go(0); requestAnimationFrame(f);
 /* i tre servizi entrano quando la parte arriva sullo schermo */
 const open = document.querySelector('#servizi .cb-open');
-if (open) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.3}); io.observe(open); }
+if (open) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.05}); io.observe(open); }
 })();

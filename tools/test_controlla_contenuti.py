@@ -246,8 +246,9 @@ class Presenza(Base):
 FAQ_QA = [(q, "Risposta a: " + q) for q in (
     "Cosa succede nella call conoscitiva?", "A che tipo di azienda siete adatti?",
     "Quanto dura un lavoro e come si svolge?", "Devo cambiare gli strumenti che uso oggi?",
-    "Cosa significa che l'AI è il vostro motore?", "Cosa fate con i miei dati?", "Quanto costa?",
-    "Posso prendere solo una parte?", "E se dopo il lavoro non ho una persona che gestisce gli strumenti?")]
+    "Cosa significa che l'AI è il vostro motore?", "Cosa fate con i miei dati?",
+    "Che cos'è il company brain?", "A cosa serve in pratica?", "Cosa ci finisce dentro?",
+    "Chi può leggere quello che c'è dentro?")]
 
 
 def jsonld_faq(qa):
@@ -261,7 +262,7 @@ def jsonld_faq(qa):
 SEZIONI = [  # nuova home, in ordine di pagina
     ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. "
              "Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
-    ("servizi", "Come ti supportiamo. Implementazione AI in azienda con il company brain. Prima è navigazione alla cieca. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
+    ("servizi", "Come ti supportiamo. Company Brain: il company brain. Prima è navigazione alla cieca. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
                 "system. Gestionali automatizzati. Sito web. Crescita e generazione clienti. "
                 "Contabilità manageriale controllo. Cos'è. A cosa serve. Come lo facciamo. Cosa ricevi. Per chi è. "
                 "Controllo: a ogni passo misuriamo il risultato e correggiamo la rotta. "

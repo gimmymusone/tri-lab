@@ -137,6 +137,7 @@ function gesture(d,e,mag){ /* d: +1 giù, -1 su · mag: intensità del movimento
   if(reduce||!pinned())return false;
   const s=target();
   if((d>0&&s>=N-1-.02)||(d<0&&s<=.02))return false;
+  if(window.scattoVeloce&&scattoVeloce(d,e,mag,host))return true;
   if(e.cancelable)e.preventDefault();
   const now=performance.now();
   if(now-evT>160||now-stepT>1100){if(!armed)acc=0;armed=true}

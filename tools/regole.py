@@ -21,8 +21,8 @@ SERVIZI_SLUG = ["business-plan", "automazioni", "company-brain", "gestionali", "
 SERVIZI_VECCHI = ["strategia", "mercato", "processi", "budget", "costi", "cruscotto"]  # slug dell'epoca degli 11 servizi
 SERVIZI_TITOLI = ["Business planning", "Automazioni agentiche", "Company brain e AI operating system",
                   "Gestionali automatizzati", "Sito web", "Crescita e generazione clienti", "Contabilità manageriale"]
-PROGETTI = ["OrientaCampus", "Gestionale L&A Impianti", "3Card"]  # dal 2/12/2026: solo i casi sul company brain e sulle decisioni informate
-PROGETTI_VECCHI = ["Salzillo Costruzioni", "Dott. Musone", "Medico Musone", "Valentino Immobiliare", "Pivot"]
+PROGETTI = ["OrientaCampus", "Gestionale L&A Impianti", "Pivot Hub"]  # dal 2/12/2026: solo i casi sul company brain e sulle decisioni informate
+PROGETTI_VECCHI = ["Salzillo Costruzioni", "Dott. Musone", "Medico Musone", "Valentino Immobiliare", "Pivot Stock Market"]
 
 PRESENZA = [
     # restyling 09: Piano, Execution e Bussola non sono più pagine: restano solo i redirect dei vecchi indirizzi
@@ -72,8 +72,8 @@ PRESENZA = [
     Regola("/case-study: vecchi progetti assenti", CASE, "assente", PROGETTI_VECCHI, attiva=True),
     Regola("OrientaCampus è in collaudo: niente frasi da sistema già in uso", CASE, "assente", ["risponde da solo", "Ora vive in un brain"], attiva=True),
     Regola("home: OrientaCampus in collaudo, niente frasi da sistema già in uso", HOME, "assente", ["risponde da solo", "Ora un agente AI"], attiva=True),
-    Regola("/case-study: ancore dei progetti linkate dalla home", CASE, "id", ["orientacampus", "gestionale-la", "3card"], attiva=True),
-    Regola("/case-study: link a 3card.3-lab.it", CASE, "contiene", ["3card.3-lab.it"], attiva=True),
+    Regola("/case-study: ancore dei progetti linkate dalla home", CASE, "id", ["orientacampus", "gestionale-la", "pivot-hub"], attiva=True),
+    Regola("/case-study: indirizzo di Pivot Hub", CASE, "contiene", ["hub.pivotaps.com"], attiva=True),
     Regola("/case-study: CSS condiviso", CASE, "link", ["assets/pilastro.css"], attiva=True),
     Regola("/case-study: CTA call conoscitiva", CASE, "contiene", ["Prenota una call conoscitiva"], attiva=True),
 ]
@@ -95,7 +95,7 @@ NUOVA_HOME = [
     # ticket 13 — ritocchi copy
     # «Cuciti su misura» (7 servizi alla pari) è diventata «Cosa facciamo»: il company brain come fondamenta, poi tre servizi che si aprono
     Regola("nuova home: sezione Cosa facciamo sul company brain", HOME, "contiene",
-           ["Come ti", "supportiamo", "Implementazione AI in azienda", "company brain", "navigazione alla cieca"], attiva=True),
+           ["Come ti", "supportiamo", "Company Brain", "company brain", "navigazione alla cieca"], attiva=True),
     Regola("nuova home: titolo Servizi vecchio «Cuciti su misura» assente", HOME, "assente", ["Cuciti su misura"], attiva=True),
     Regola("nuova home: titolo Servizi vecchio assente", HOME, "assente", ["Servizi su misura, uno alla volta"], attiva=True),
     Regola("nuova home: titolo case study «Il nostro portfolio»", HOME, "contiene", ["Il nostro portfolio"], attiva=True),
@@ -141,18 +141,17 @@ NUOVA_HOME = [
            ["Si mette a disposizione del team", "strumento di collaborazione avanzato"], attiva=True),
     Regola("nuova home: titolo AI vecchio assente", HOME, "assente", ["L'AI è il motore, non un'app"], attiva=True),
     # ticket 08 — FAQ
-    Regola("nuova home: FAQ con le 9 domande e la card Hai ancora domande", HOME, "contiene",
+    Regola("nuova home: FAQ con le 10 domande e la card Hai ancora domande", HOME, "contiene",
            ["Hai ancora domande?", "Scrivici", "Cosa succede nella call conoscitiva?",
             "A che tipo di azienda siete adatti?", "Quanto dura un lavoro e come si svolge?",
             "Devo cambiare gli strumenti che uso oggi?", "Cosa significa che l'AI è il vostro motore?",
-            "Cosa fate con i miei dati?", "Quanto costa?", "Posso prendere solo una parte?",
-            "E se dopo il lavoro non ho una persona che gestisce gli strumenti?"], attiva=True),
+            "Cosa fate con i miei dati?", "Che cos'è il company brain?", "A cosa serve in pratica?", "Cosa ci finisce dentro?",
+            "Chi può leggere quello che c'è dentro?"], attiva=True),
     Regola("nuova home: FAQ nei dati strutturati JSON-LD, identica al testo visibile", HOME, "faq-jsonld",
            ["Cosa succede nella call conoscitiva?", "A che tipo di azienda siete adatti?",
             "Quanto dura un lavoro e come si svolge?", "Devo cambiare gli strumenti che uso oggi?",
-            "Cosa significa che l'AI è il vostro motore?", "Cosa fate con i miei dati?", "Quanto costa?",
-            "Posso prendere solo una parte?",
-            "E se dopo il lavoro non ho una persona che gestisce gli strumenti?"], attiva=True),
+            "Cosa significa che l'AI è il vostro motore?", "Cosa fate con i miei dati?", "Che cos'è il company brain?", "A cosa serve in pratica?", "Cosa ci finisce dentro?",
+            "Chi può leggere quello che c'è dentro?"], attiva=True),
     # ticket 10 — ordine complessivo delle sezioni
     Regola("nuova home: ordine delle sezioni", HOME, "ordine",
            ["Ingegneria, economia ed AI agentica",

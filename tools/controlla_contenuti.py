@@ -25,7 +25,7 @@ SCHEMA = re.compile(r"^[a-z][a-z0-9+.\-]*:", re.I)
 
 # (nome, regex, flag): «Hub» e «A3» a parola intera, il resto come frase.
 TERMINI = [
-    ("Hub", r"\bhub\b", re.I),
+    ("Hub", r"(?<!pivot )\bhub\b(?!\.pivotaps)", re.I),  # «Pivot Hub» è il nome di un progetto in portfolio
     ("A3", r"(?<!ramework )\bA3\b", 0),  # «Framework A3» è ammesso (16/10): è il nome del metodo, A3 nudo no
     ("Prenota una demo", r"prenota una demo", re.I),
     ("Video Ads", r"video ads", re.I),

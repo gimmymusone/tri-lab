@@ -36,7 +36,7 @@ function layout(){
   W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
   const pm=phone();
   cw=Math.min(W*(pm?.74:.8),H*(pm?.95:.62)*1.6);ch=cw/1.6;     // anteprima 16:10
-  const xc=W-(pm?14:22)-cw/2;                                   // centro del progetto attivo: a destra nella colonna
+  const xc=pm?W/2:W-22-cw/2;                                    // centro del progetto attivo: a destra nella colonna, al centro sul telefono
   drumR=ch*DRUM;bow=ch*BOW;
   stage.style.perspective=(ch*LENS)+'px';stage.style.perspectiveOrigin=xc+'px 50%';
   meds.forEach(m=>{m.style.width=cw+'px';m.style.height=ch+'px';m.style.left=(xc-cw/2)+'px';m.style.top=(H/2-ch/2)+'px'});
@@ -46,7 +46,8 @@ function draw(){   // tamburo: i vicini girano in profondità sopra e sotto e pi
   meds.forEach((m,k)=>{
     const d=k-rot,deg=d*STEP,ad=Math.abs(d);
     m.style.transform='translateZ('+(-drumR).toFixed(1)+'px) translateX('+(-bow*(1-Math.cos(rad(deg)))).toFixed(1)+'px) rotateX('+(-deg).toFixed(2)+'deg) translateZ('+drumR.toFixed(1)+'px)';
-    m.style.opacity=String(clamp(1-(ad-1.3)/.4,0,1));
+    m.style.opacity=String(clamp(1-ad/.75,0,1));          // a ruota ferma si vede solo il progetto attivo: i vicini sembravano barre bianche
+    m.style.pointerEvents=ad<.5?'':'none';
     m.style.zIndex=String(10-Math.round(ad));
   });
 }
@@ -94,6 +95,7 @@ function gesture(d,e,mag){
   if(reduce||!pinned())return false;
   const s=target();
   if((d>0&&s>=N-1-.02)||(d<0&&s<=.02))return false;
+  if(window.scattoVeloce&&scattoVeloce(d,e,mag,host))return true;
   if(e.cancelable)e.preventDefault();
   const now=performance.now();
   if(now-evT>160||now-stepT>1100){if(!armed)acc=0;armed=true}

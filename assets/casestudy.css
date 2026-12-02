@@ -63,3 +63,11 @@
 /* niente barra di scorrimento laterale (la pagina scorre comunque) */
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Pivot Hub: schermata vera della pagina d'ingresso */
+.ph-shot{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:#11110f}
+.ph-shot .gw-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#242421}
+.ph-shot .gw-bar i{width:8px;height:8px;border-radius:50%;background:#55554f}
+.ph-shot .gw-bar u{margin-left:8px;text-decoration:none;font:500 11px var(--f-mono);color:#bdbab0}
+.ph-shot img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 0;display:block}
+.cs-ph{aspect-ratio:16/10}.cs-ph .ph-shot{height:100%}

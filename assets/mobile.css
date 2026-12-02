@@ -11,8 +11,10 @@
   .sec-title{font-size:clamp(34px,10.4vw,46px)}
   .sec-sub{font-size:16px;line-height:1.55}
 
-  /* ---- pulsante «Per chi» tolto dal telefono; menu con le tre linee, che diventano una X da aperto ---- */
-  .per{display:none}
+  /* ---- scorrendo, logo e barra non si sovrappongono più ai testi: sotto hanno una velatura bianca ---- */
+  body:not(.hx-dark):not(.sm-open)::before{content:'';position:fixed;top:0;left:0;right:0;height:76px;background:linear-gradient(#fff 62%,rgba(255,255,255,0));z-index:90;pointer-events:none}
+
+  /* ---- menu con le tre linee, che diventano una X da aperto ---- */
   .sm-icon{width:20px;flex-basis:20px}
   .sm-icon-line:not(.sm-icon-line-v){box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
   .sm-icon-line-v{opacity:0;transition:opacity .2s}
@@ -36,7 +38,7 @@
   .v5-tabs button.on .cb-n{display:block;margin-bottom:3px}
   .v5-tabs button i{margin:10px 0 0;width:100%}
   .cb-v5 .v5-body{display:flex;flex-direction:column;gap:20px}
-  .cb2-tx{order:-1;position:relative}
+  .cb2-tx{position:relative} /* sul telefono prima il disegno, così l'animazione si vede appena si tocca il passo */
   .cb2-st:not(.on){position:absolute;left:0;right:0;top:0} /* l'altezza è quella della scheda attiva, non della più lunga */
   .cb-h{font-size:27px;margin:0 0 8px}
   .cb-d{font-size:15.5px}
