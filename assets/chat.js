@@ -3,7 +3,7 @@
 (function(){
   var me=document.currentScript,SRC=(me&&me.src)||'',BASE=SRC.replace(/chat\.js.*$/,''),ROOT=BASE.replace(/assets\/$/,'');
   var URL_CHAT=(me&&me.getAttribute('data-url'))||'https://chat.3-lab.it/chat';
-  var l=document.createElement('link');l.rel='stylesheet';l.href=BASE+'chat.css';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href=BASE+'chat.css';var stile=new Promise(function(ok){l.onload=ok});document.head.appendChild(l);
   if(!document.querySelector('link[href*="fonts/fonts.css"]')){var f=document.createElement('link');f.rel='stylesheet';f.href=BASE+'fonts/fonts.css';document.head.appendChild(f)}
   var IC={chat:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c4.7 0 8.5 3.3 8.5 7.6s-3.8 7.6-8.5 7.6c-1 0-2-.15-2.9-.45L4.6 20.5l1.2-3.7C4.5 15.4 3.5 13.4 3.5 11.1 3.5 6.8 7.3 3.5 12 3.5z" fill="currentColor"/><path d="M12 7.2l1.15 3.05 3.05 1.15-3.05 1.15L12 15.6l-1.15-3.05L7.8 11.4l3.05-1.15L12 7.2z" fill="#171717"/></svg>',
     cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
@@ -15,6 +15,7 @@
   W.innerHTML='<div class="cw-quick" role="group" aria-label="Azioni rapide"><button type="button" class="cw-q" data-q="chat" aria-label="Chiedi all\'AI">'+IC.chat+'<span>Chiedi all\'AI</span></button><button type="button" class="cw-q" data-q="prenota" aria-label="Prenota una call">'+IC.cal+'<span>Prenota una call</span></button><a class="cw-q" href="https://wa.me/393791801764?text=Ciao%203-LAB%2C%20vorrei%20saperne%20di%20pi%C3%B9" target="_blank" rel="noopener" aria-label="WhatsApp">'+IC.wa+'<span>WhatsApp</span></a></div>'+
   '<button type="button" class="cw-fab" aria-label="Apri l\'assistente AI" aria-expanded="false">'+IC.chat+'</button>'+
   '<section class="cw-p" role="dialog" aria-label="Assistente AI di 3-LAB"><header class="cw-h"><div class="cw-av"><img src="'+ROOT+'logo.svg" alt="" width="22" height="18"></div><div class="cw-ht"><b>Assistente 3-LAB</b><small>AI · ti aiuto a orientarti</small></div><button type="button" class="cw-x" aria-label="Chiudi">'+IC.x+'</button></header><div class="cw-m" aria-live="polite"></div><div class="cw-chips"></div><form class="cw-f"><input class="cw-i" type="text" maxlength="600" placeholder="Scrivi qui…" aria-label="Il tuo messaggio" autocomplete="off"><button class="cw-s" type="submit" aria-label="Invia">'+IC.send+'</button></form><p class="cw-n">Sono un assistente AI: non scrivere dati sensibili.</p></section>';
+  W.style.display='none';stile.then(function(){W.style.display=''});   // fuori vista finché non c'è il suo stile: senza, il pannello si vedeva aprirsi e chiudersi al caricamento
   document.body.appendChild(W);
   var $=function(s){return W.querySelector(s)},msgs=$('.cw-m'),chips=$('.cw-chips'),form=$('.cw-f'),inp=$('.cw-i'),send=$('.cw-s'),fab=$('.cw-fab');
   var hist=[],busy=false,K='cw-hist',KP='cw-prof';
@@ -112,7 +113,7 @@
     var q=rapida(testo.trim());
     if(q){setTimeout(function(){typing(false);addMsg('ai',q[0],filtraAzioni(q[1]));suggerisci(PERSONALE.test(q[0])?[]:q[2]);busy=false;send.disabled=false;inp.focus()},450);return}
     var corpo={messaggi:hist.map(function(m){return {ruolo:m.ruolo,testo:m.testo}}),pagina:location.pathname,settore:document.documentElement.dataset.per||'generale',profilo:prof,fase:fase};
-    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},14000);
+    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000)   /* il servizio impiega spesso 15-30 s */;
     fetch(URL_CHAT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal})
       .then(function(r){if(!r.ok)return r.json().then(function(j){throw {limite:j&&j.errore==='limite'}},function(){throw new Error(r.status)});return r.json()})
       .then(function(j){if(!j.ok||!j.reply)throw new Error('vuota');if(PERSONALE.test(j.reply))j.suggerimenti=[];typing(false);fondi(j.profilo);var az=(j.azioni||[]).filter(function(a){return a.tipo!=='prenota'||pronto()});if(pronto()&&!az.some(function(a){return a.tipo==='prenota'}))az.unshift({tipo:'prenota',testo:'Invia la richiesta'});addMsg('ai',j.reply,filtraAzioni(az).slice(0,2));suggerisci(j.suggerimenti)})

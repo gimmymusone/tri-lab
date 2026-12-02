@@ -45,6 +45,8 @@ ui.innerHTML='<div class="cf-stage"><svg class="cf-rim" aria-hidden="true"><defs
   '<div class="cf-side"><div class="cf-wrap"><div class="cf-cards">'+STEPS.map(card).join('')+'</div></div></div>';
 list.hidden=true;
 list.after(ui);
+const head=host.closest('section').querySelector('.sec-head');
+if(phone()&&head){head.classList.remove('reveal');head.removeAttribute('style');ui.prepend(head)} /* si scorre già col titolo sullo schermo */
 
 const clipr=$(ui,'.cf-clipr'),stage=$(ui,'.cf-stage'),svg=$(ui,'.cf-rim'),ring=$(ui,'.cf-ring'),band=$(ui,'.cf-band'),ticks=$(ui,'.cf-ticks'),arc=$(ui,'.cf-arc'),
       nodes=$$(ui,'.cf-n'),cards=$$(ui,'.cf-card'),mqs=$$(ui,'.cf-mq p');
@@ -73,7 +75,7 @@ function goTo(k){
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
   const pm=phone(),xa=pm?Math.min(150,W*.36):W-44;           /* xa: dove sta il passo attivo, in orizzontale */
-  R=pm?H*.52:Math.min(H*.43,xa);cx=xa-R;cy=H/2;   /* il raggio lascia posto a fascia e tacche: niente taglio in alto e in basso */
+  R=pm?H/2-19:Math.min(H*.43,xa);cx=xa-R;cy=H/2;   /* il raggio lascia posto a fascia e tacche: niente taglio in alto e in basso */
   ui.style.setProperty('--xa',xa+'px');
   ui.style.setProperty('--ch',pm?'auto':Math.ceil(2*R*Math.sin((N-1)/2*Y*Math.PI/180)+96)+'px'); /* la scheda è alta quanto serve per stare davanti a tutti i passi */
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);

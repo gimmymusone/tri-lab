@@ -40,7 +40,7 @@
   .cb-v5 .v5-body{display:flex;flex-direction:column;gap:20px}
   /* sul telefono: passi, disegno e un solo tasto; i testi dei cinque passi stanno nell'elenco numerato */
   .cb2-tx{display:none}
-  .cb-flusso{display:block;margin-top:-6px}
+  .cb-flusso{display:block}
   .cb-flusso summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border-radius:999px;background:var(--navy);color:#fff;font:600 15px/1.2 var(--f-sans);cursor:pointer}
   .cb-flusso summary::-webkit-details-marker{display:none}
   .cb-flusso summary::after{content:"+";font-size:22px;color:var(--volt);transition:transform .25s}
@@ -128,7 +128,12 @@
   .foot-bottom a{white-space:nowrap;color:var(--ink)}
 }
 @media(max-width:760px){
-  .cf-stage{height:190px}
+  .proc.section{padding-top:8px}
+  .cf .sec-head{margin:0;gap:8px;padding:8px 20px 0}
+  .cf .sec-head .sec-pill{display:none}
+  .cf .sec-head .sec-title{font-size:clamp(27px,7.9vw,34px);white-space:nowrap}
+  .cf .sec-head .sec-sub{font-size:13.5px;line-height:1.45}
+  .cf-stage{height:172px}
   .cf-ticks,.cf-n span{display:none}
   .cf-band{stroke-width:30}
   .cf-n b{font-size:14px}.cf-n.on b{font-size:19px}
@@ -140,3 +145,4 @@
   .stat .n{font-size:27px;white-space:nowrap}
   .stat .l{display:none}
 }
+@media(max-width:760px) and (max-height:700px){.cf .sec-head .sec-sub{display:none}}

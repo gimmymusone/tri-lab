@@ -121,7 +121,7 @@ def verticale():
     w, h = 104, 46
     route = f"M{cx[0]} {rows[0]}V{rows[1]}H{cx[2]}V{rows[3]}H{cx[4]}V{rows[4]}"
     p = [f'<svg class="sw-svg sw-v" viewBox="0 0 {W} 612" role="img" aria-label="Il viaggio di un ordine tra commerciale, operations e amministrazione">',
-         total(0, 12, 92)]
+         '<g class="sw-main">', total(0, 12, 92)]
     for i, (nome, ini, chi) in enumerate(LANES):
         x = i * (CW + 6)
         p.append(f'<rect x="{x}" y="{CY0}" width="{CW}" height="392" rx="16" class="sw-lane sw-l{i}"/>')
@@ -140,7 +140,7 @@ def verticale():
              + T(52, 540, "Margine troppo basso: 18%", "sw-at", "start") + T(52, 556, "Preventivo Bianchi, minimo 20%. Decide Marta.", "sw-as", "start")
              + '<rect x="14" y="570" width="160" height="28" rx="14" class="sw-go"/>' + T(94, 588, "Alza il prezzo", "sw-got")
              + '<rect x="186" y="570" width="160" height="28" rx="14" class="sw-no"/>' + T(266, 588, "Invia così", "sw-not") + "</g>")
-    p.append("</svg>")
+    p.append("</g></svg>")
     return "".join(p)
 
 
