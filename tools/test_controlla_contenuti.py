@@ -261,8 +261,8 @@ def jsonld_faq(qa):
 SEZIONI = [  # nuova home, in ordine di pagina
     ("hero", "Ingegneria, economia ed AI agentica per scalare senza caos. "
              "Il metodo delle grandi aziende, alla portata di una PMI. Prenota una call conoscitiva"),
-    ("servizi", "Prima le fondamenta. Poi tutto il resto. Implementazione AI in azienda con il company brain. Prima è navigazione alla cieca. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
-                "system. Gestionali automatizzati. Sito web. Business development e growth. "
+    ("servizi", "Come ti supportiamo. Implementazione AI in azienda con il company brain. Prima è navigazione alla cieca. Business planning pianificazione. Automazioni agentiche esecuzione. Company brain e AI operating "
+                "system. Gestionali automatizzati. Sito web. Crescita e generazione clienti. "
                 "Contabilità manageriale controllo. Cos'è. A cosa serve. Come lo facciamo. Cosa ricevi. Per chi è. "
                 "Controllo: a ogni passo misuriamo il risultato e correggiamo la rotta. "
                 "Pianificazione strategica e organizzazione. Analisi di mercato e posizionamento. "

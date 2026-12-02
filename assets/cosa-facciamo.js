@@ -128,6 +128,36 @@ function snap(){
   goTo(dir>0?Math.ceil(s):Math.floor(s));
 }
 addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y>lastY?1:-1;lastY=y;clearTimeout(snapT);snapT=setTimeout(snap,110)},{passive:true});
+/* pagina bloccata a scatti: mentre la sezione è ferma sullo schermo, un gesto (rotella, trackpad, swipe) = un passo.
+   L'inerzia del trackpad non conta come gesto nuovo: serve una pausa di 160 ms, oppure 1,1 s dall'ultimo scatto.
+   Al passo 01 risalendo e al 06 scendendo il gesto passa alla pagina, che riprende a scorrere. snap() resta per barra e tastiera. */
+const pinned=()=>{const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0;return r.top<=top+2&&r.bottom>=innerHeight-2};
+let stepT=0,evT=0,acc=0,armed=true;
+function gesture(d,e,mag){ /* d: +1 giù, -1 su · mag: intensità del movimento · true = gesto preso dal rullino */
+  if(reduce||!pinned())return false;
+  const s=target();
+  if((d>0&&s>=N-1-.02)||(d<0&&s<=.02))return false;
+  if(e.cancelable)e.preventDefault();
+  const now=performance.now();
+  if(now-evT>160||now-stepT>1100){if(!armed)acc=0;armed=true}
+  evT=now;
+  if(!armed)return true;
+  acc+=mag;if(acc<24)return true;
+  acc=0;armed=false;stepT=now;
+  goTo(d>0?Math.floor(s+.02)+1:Math.ceil(s-.02)-1);
+  return true;
+}
+addEventListener('wheel',e=>{if(e.deltaY&&!gesture(e.deltaY>0?1:-1,e,Math.abs(e.deltaY)))acc=0},{passive:false});
+let ty=null,tdone=false;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tdone=false},{passive:true});
+addEventListener('touchmove',e=>{
+  if(ty===null)return;const dy=ty-e.touches[0].clientY;if(Math.abs(dy)<6)return;
+  if(tdone){if(e.cancelable)e.preventDefault();return} /* lo swipe ha già fatto il suo passo: il resto del tocco non muove la pagina */
+  if(Math.abs(dy)<40){if(gesture(dy>0?1:-1,e,0))return;ty=null;return} /* swipe di almeno 40 px = un passo */
+  armed=true;acc=0;evT=0;
+  if(gesture(dy>0?1:-1,e,99))tdone=true;else ty=null;
+},{passive:false});
+addEventListener('touchend',()=>{ty=null;tdone=false},{passive:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();apply()});
 rot=target();cur=Math.round(rot);
 apply();layout();

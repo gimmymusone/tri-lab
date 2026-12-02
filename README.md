@@ -24,4 +24,6 @@ Verifica che il sito rispetti la spec del nuovo sito (termini vietati assenti, l
 /usr/bin/python3 tools/test_controlla_contenuti.py # test del controllo stesso
 ```
 
+Il disegno a corsie della sezione Servizi (desktop orizzontale, telefono verticale) si genera con `/usr/bin/python3 tools/genera_corsie.py`: modifica i dati lì, non l'SVG in `index.html`.
+
 Le regole di presenza stanno in `tools/regole.py`: ogni ticket porta `attiva=True` sulle sue righe.

@@ -6,7 +6,11 @@ const box = document.querySelector('#servizi .v5'); if (!box) return;
 const vis = box.querySelector('.v5-vis'), tabs = [...box.querySelectorAll('.v5-tabs button')], st = [...box.querySelectorAll('.cb2-st')], DUR = 7000;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let k = 0, t0 = performance.now(), hold = false, seen = false, last = performance.now();
+/* disegno a corsie: data-f = compare dalla scheda f, data-u = resta fino alla scheda u (1–5); l'ordine corre più veloce dopo il redesign */
+const parts = [...vis.querySelectorAll('[data-f]')], runs = [...vis.querySelectorAll('animateMotion')];
 const go = i => { k = i; t0 = performance.now(); vis.dataset.k = i;
+  parts.forEach(e => e.classList.toggle('off', !(i + 1 >= +e.dataset.f && (!e.dataset.u || i + 1 <= +e.dataset.u))));
+  runs.forEach(a => a.setAttribute('dur', i ? '3.2s' : '8s'));
   tabs.forEach((t,j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
   st.forEach((s,j) => { s.classList.toggle('on', j === i); s.hidden = false; s.setAttribute('aria-hidden', j !== i); }); };
 tabs.forEach((t,i) => {

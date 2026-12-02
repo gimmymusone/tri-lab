@@ -20,7 +20,7 @@ EXECUTION, AI, CASE = "execution/index.html", "ai/index.html", "case-study/index
 SERVIZI_SLUG = ["business-plan", "automazioni", "company-brain", "gestionali", "sito", "growth", "contabilita"]
 SERVIZI_VECCHI = ["strategia", "mercato", "processi", "budget", "costi", "cruscotto"]  # slug dell'epoca degli 11 servizi
 SERVIZI_TITOLI = ["Business planning", "Automazioni agentiche", "Company brain e AI operating system",
-                  "Gestionali automatizzati", "Sito web", "Business development e growth", "Contabilità manageriale"]
+                  "Gestionali automatizzati", "Sito web", "Crescita e generazione clienti", "Contabilità manageriale"]
 PROGETTI = ["L&A Impianti", "OrientaCampus", "Medico Musone", "Salzillo Costruzioni", "Valentino Immobiliare"]
 
 PRESENZA = [
@@ -88,7 +88,7 @@ NUOVA_HOME = [
     # ticket 13 — ritocchi copy
     # «Cuciti su misura» (7 servizi alla pari) è diventata «Cosa facciamo»: il company brain come fondamenta, poi tre servizi che si aprono
     Regola("nuova home: sezione Cosa facciamo sul company brain", HOME, "contiene",
-           ["Prima le", "fondamenta", "Implementazione AI in azienda", "company brain", "navigazione alla cieca"], attiva=True),
+           ["Come ti", "supportiamo", "Implementazione AI in azienda", "company brain", "navigazione alla cieca"], attiva=True),
     Regola("nuova home: titolo Servizi vecchio «Cuciti su misura» assente", HOME, "assente", ["Cuciti su misura"], attiva=True),
     Regola("nuova home: titolo Servizi vecchio assente", HOME, "assente", ["Servizi su misura, uno alla volta"], attiva=True),
     Regola("nuova home: titolo case study «Il nostro portfolio»", HOME, "contiene", ["Il nostro portfolio"], attiva=True),
