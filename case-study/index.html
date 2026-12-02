@@ -6,7 +6,7 @@
 <title>Case study · 3-LAB</title>
 <link rel="canonical" href="https://3-lab.it/case-study/">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<meta name="description" content="Cinque progetti reali di 3-LAB: CRM, automazioni, cruscotti e AI costruiti intorno ai processi di ogni azienda.">
+<meta name="description" content="Tre progetti reali di 3-LAB: company brain, gestionale e dati dei clienti, costruiti perché le aziende decidano su informazioni vere.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/pilastro.css">
 <link rel="stylesheet" href="../assets/casestudy.css">
@@ -44,6 +44,16 @@ body{--f-display:'Inter',ui-sans-serif,system-ui,sans-serif;--f-serif:'Instrumen
 .of-sm{font-size:11px;letter-spacing:.06em}
 .of-y{fill:#067a41}.of-x{fill:#ff3b30}
 .of-dot{fill:#0aa859}.of-dot--ko{fill:#ff3b30}.of-dot--br{fill:#6a8cff}
+.of-learn{fill:none;stroke:#0aa859;stroke-width:2.5}
+.of-br rect{stroke:#6a8cff;stroke-width:2}
+/* Racconto dei progetti: stato, problema, cosa abbiamo costruito, decisioni */
+.cs-st{display:inline-block;margin-bottom:14px;padding:7px 11px;border-radius:99px;background:#eef0f6;color:var(--navy);font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.cs-st--ok{background:#e6f8ee;color:#067a41}
+.cs-story{margin:22px 0 0;max-width:540px}
+.cs-story dt{margin-top:18px;font:600 11.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#067a41}
+.cs-story dd{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#444}
+.cs-story dt:first-child{margin-top:0}
+.cs-stage{scroll-margin-top:110px}
 /* L&A Impianti: in primo piano il CRM (schermata + bot, come in home), il sito dietro un clic */
 .cs-gest{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid #e3e3e3;box-shadow:0 40px 70px -48px rgba(0,0,0,.45);background:linear-gradient(135deg,#eaf1f9,#f7f9fc)}
 .gw-win{position:absolute;left:3.5%;top:11%;width:68%;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -22px rgba(0,0,0,.55);border:1px solid rgba(0,0,0,.1)}
@@ -65,11 +75,6 @@ body{--f-display:'Inter',ui-sans-serif,system-ui,sans-serif;--f-serif:'Instrumen
 .gw-chat .cz,.cz{filter:blur(3.5px);font-style:normal}
 .gw-btns{display:grid;gap:4px}
 .gw-btns u{text-decoration:none;text-align:center;padding:5px;border-radius:7px;background:rgba(43,142,240,.22);color:#9fd0ff;font-size:9px}
-.cs-sw [hidden]{display:none}
-.cs-tabs{display:flex;gap:6px;margin-top:14px}
-.cs-tabs button{font:600 13px var(--f-sans);padding:7px 16px;border-radius:999px;border:1px solid #e3e3e3;background:#fff;color:#444;cursor:pointer}
-.cs-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.cs-tabs button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 /* Schermate dei siti intere (prima il centro-sinistra veniva tagliato) e chip tutti uguali: non sono cliccabili */
 .cs-frame:has(>img){aspect-ratio:auto;padding-top:34px}
 .cs-frame>img{position:static;display:block;height:auto;object-fit:initial}
@@ -92,10 +97,10 @@ body{--f-display:'Inter',ui-sans-serif,system-ui,sans-serif;--f-serif:'Instrumen
 <main>
 <section class="hub-hero">
   <div class="wrap">
-    <div class="hub-num reveal"><b>Case study</b> · Cinque progetti</div>
+    <div class="hub-num reveal"><b>Case study</b> · Tre progetti</div>
     <h1 class="hub-title reveal">Sistemi che<br><span class="serif rn">funzionano</span></h1>
-    <p class="hub-tagline reveal">Ogni progetto nasce dai processi di chi lo usa: meno lavoro ripetitivo, più tempo per quello che conta.</p>
-    <p class="hub-intro reveal">Cinque aziende, settori diversi. In ognuna trovi il sistema che abbiamo costruito e cosa fa ogni giorno al posto delle persone.</p>
+    <p class="hub-tagline reveal">Ogni progetto parte dalla stessa domanda: cosa sa l'azienda, dove vive quel sapere e chi lo usa per decidere.</p>
+    <p class="hub-intro reveal">Tre progetti, tre punti dello stesso percorso: un brain che risponde al posto delle persone, un gestionale che mette in fila i numeri di ogni lavoro, i dati dei clienti per un locale che prima non li aveva.</p>
     <div class="hub-accentbar reveal"></div>
   </div>
 </section>
@@ -103,24 +108,28 @@ body{--f-display:'Inter',ui-sans-serif,system-ui,sans-serif;--f-serif:'Instrumen
 <section class="hub-section">
   <div class="wrap">
     <span class="hub-kicker reveal">I progetti</span>
-    <h2 class="hub-h2 reveal">Cinque aziende, <span class="serif">cinque sistemi</span></h2>
-
-    <div class="cs-list"><article class="cs-stage reveal"><div class="cs-vis"><div class="cs-oc"><svg class="of" viewBox="10 180 1000 310" role="img" aria-label="Flusso: il ticket arriva all'agente AI, che consulta il company brain e risponde. Se il problema è risolto il cliente esce, altrimenti la richiesta passa al responsabile tecnico, che la risolve e il cliente esce soddisfatto.">
-<g class="of-ln"><path d="M200,250H250"/><path d="M345,300V360" class="of-brain"/><path d="M440,250H500"/><path d="M640,250H686"/><path d="M794,250H860"/><path d="M740,304V380"/><path d="M855,425H926V285"/><path d="M440,280C505,280 540,425 625,425"/></g>
-<g class="of-n"><rect x="30" y="215" width="170" height="70" rx="14"/><text class="t" x="46" y="247">Ticket in entrata</text><text class="s" x="46" y="268">email · chat · modulo</text></g>
-<g class="of-n of-core"><rect x="250" y="200" width="190" height="100" rx="14"/><text class="t" x="266" y="244">Agente AI centrale</text><text class="s" x="266" y="266">capisce la richiesta</text></g>
-<g class="of-n"><rect x="250" y="360" width="190" height="90" rx="14"/><text class="t" x="266" y="400">Company brain</text><text class="s" x="266" y="422">attinge a tutte le info</text></g>
-<g class="of-n"><rect x="500" y="215" width="140" height="70" rx="14"/><text class="t" x="516" y="247">Risposta</text><text class="s" x="516" y="268">al cliente subito</text></g>
-<g class="of-d"><path d="M740,196L794,250L740,304L686,250Z"/><text x="740" y="256" text-anchor="middle">Risolta?</text></g>
-<g class="of-n of-ok"><rect x="860" y="215" width="132" height="70" rx="14"/><text class="t" x="876" y="247">Cliente</text><text class="s" x="876" y="268">esce soddisfatto</text></g>
-<g class="of-n of-ko"><rect x="625" y="380" width="230" height="90" rx="14"/><text class="t" x="641" y="420">Responsabile tecnico</text><text class="s" x="641" y="442">smistata a chi è di competenza</text></g>
-<text class="of-y" x="827" y="240" text-anchor="middle">SÌ</text><text class="of-x" x="754" y="346">NO</text><text class="of-x of-sm" x="452" y="472">RICHIESTA STRAORDINARIA</text>
-<circle r="7" class="of-dot"><animateMotion dur="9s" repeatCount="indefinite" path="M115,250H345H570H740H920"/></circle>
-<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="4.5s" dur="0.01s" fill="freeze"/><animateMotion dur="9s" begin="4.5s" repeatCount="indefinite" path="M115,250H345H570H740V425H855H926V285"/></circle>
-<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="1s" dur="0.01s" fill="freeze"/><animateMotion dur="7s" begin="1s" repeatCount="indefinite" path="M115,250H345V280H440C505,280 540,425 625,425H700"/></circle>
-<circle r="6" class="of-dot of-dot--br"><animateMotion dur="3s" repeatCount="indefinite" path="M345,300V360V300"/></circle>
-</svg></div></div><div><h2 class="cs-name">OrientaCampus</h2><p class="cs-line">Ogni richiesta entra da un solo punto. L'agente AI risponde da solo a quelle ripetitive e smista le altre al responsabile giusto.</p><ul class="cs-chips"><li>Procedure ristrutturate</li><li>Ticketing con AI</li><li>Company brain</li><li>Piano strategico</li></ul></div></article><article class="cs-stage reveal"><div class="cs-vis cs-sw"><div class="cs-gest" data-v="crm" hidden><span class="gw-win"><span class="gw-bar"><i></i><i></i><i></i><u>lagestionale.3-lab.it</u></span><img src="../assets/portfolio/gestionale-la.jpg" alt="Schermata del gestionale L&amp;A con i dati oscurati"></span><span class="gw-phone" aria-hidden="true"><span class="gw-notch"></span><span class="gw-head"><b>L&amp;A</b><span>L&amp;A Bot<small>bot</small></span></span><span class="gw-chat"><span class="m me">/giornata</span><span class="m bot"><b>Domani</b> · 3 squadre<br><em>Squadra A</em> · <i class="cz">Cantiere scuola</i> · 07:30<br><em>Squadra B</em> · <i class="cz">Manutenzione Rossi</i> · 08:00</span><span class="m bot">Righe da confermare: <b>2</b></span><span class="gw-btns"><u>Conferma</u><u>Apri gestionale</u></span></span></span></div><div class="cs-frame" data-v="sito"><div class="cs-bar"><i></i><i></i><i></i><span><a href="https://laimpianti.3-lab.it" target="_blank" rel="noopener">laimpianti.3-lab.it</a></span></div><video data-rate="2.2" src="../assets/portfolio/laimpianti.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Anteprima del sito di L&amp;A Impianti che scorre"></video></div><div class="cs-tabs" role="group" aria-label="Cosa mostrare"><button type="button" class="on" data-t="sito">Sito</button><button type="button" data-t="crm">CRM</button></div></div><div><h2 class="cs-name">L&amp;A Impianti</h2><p class="cs-line">Chi scrive è un'impresa o un privato? Il sistema lo capisce e passa al CRM un contatto già pronto da lavorare.</p><ul class="cs-chips"><li>Sito</li><li>Form che classifica il committente</li><li>CRM automatizzato</li></ul></div></article><article class="cs-stage reveal"><div class="cs-vis"><div class="cs-frame"><div class="cs-bar"><i></i><i></i><i></i><span><a href="https://salzillo-costruzioni.3-lab.it" target="_blank" rel="noopener">salzillo-costruzioni.3-lab.it</a></span></div><video data-rate="2.2" src="../assets/portfolio/salzillo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Anteprima del sito di Salzillo Costruzioni che scorre"></video></div></div><div><h2 class="cs-name">Salzillo Costruzioni</h2><p class="cs-line">Dal sopralluogo prenotato online al margine di ogni cantiere: previsto e reale sempre a confronto, contatti già classificati.</p><ul class="cs-chips"><li>Sito con prenotazione sopralluogo</li><li>Cruscotto dei margini per cantiere</li><li>CRM con contatti classificati</li><li>Outreach</li></ul></div></article><article class="cs-stage reveal"><div class="cs-vis"><div class="cs-frame"><div class="cs-bar"><i></i><i></i><i></i><span><a href="https://dott.musone.3-lab.it" target="_blank" rel="noopener">dott.musone.3-lab.it</a></span></div><video data-rate="2" src="../assets/portfolio/musone.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Anteprima del sito del Dott. Musone che scorre"></video></div></div><div><h2 class="cs-name">Medico Musone</h2><p class="cs-line">Dalla prima visita alla ricetta il lavoro ripetitivo si fa da solo, e un sistema addestrato sui suoi dati lo aiuta a capire dove migliorare.</p><ul class="cs-chips"><li>Sito</li><li>CRM e outreach</li><li>Bot di trascrizione vocale</li><li>Ricette automatizzate</li><li>Sistema addestrato sui suoi dati</li></ul></div></article><article class="cs-stage reveal"><div class="cs-vis"><div class="cs-frame"><div class="cs-bar"><i></i><i></i><i></i><span>valentino immobiliare</span></div><video data-rate="1.6" src="../Anteprime/web/valentino.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Anteprima del progetto Valentino Immobiliare"></video></div></div><div><h2 class="cs-name">Valentino Immobiliare</h2><p class="cs-line">Appuntamenti, modulistica e richieste dei clienti gestiti da un unico sistema, che abbina da solo ogni richiesta all'immobile giusto.</p><ul class="cs-chips"><li>Sito</li><li>App per gli appuntamenti</li><li>Modulistica automatica</li><li>CRM dai form</li><li>Abbinamento richieste-immobili</li></ul></div></article></div>
-
+    <h2 class="hub-h2 reveal">Tre progetti, <span class="serif">un solo filo</span></h2>
+    <div class="cs-list">
+<article class="cs-stage reveal" id="orientacampus"><div class="cs-vis"><div class="cs-oc"><svg class="of" viewBox="0 0 1000 520" role="img" aria-label="Flusso: il centro scrive in chat, l'agente AI consulta il brain dei centri e controlla i passi della pratica sul gestionale in sola lettura. Se trova il passo bloccato e conosce la procedura risponde con il link al record da sistemare; altrimenti apre un ticket all'operatore giusto, saltando chi è assente. Il caso risolto diventa una proposta di aggiornamento: l'admin la approva e il brain impara.">
+<g class="of-ln"><path d="M200,95H250"/><path d="M345,145V225" class="of-brain"/><path d="M440,95H495"/><path d="M685,95H736"/><path d="M844,95H870"/><path d="M790,149V225"/><path d="M790,315V400"/><path d="M685,440H640"/></g>
+<path class="of-learn" d="M460,440H345V315"/>
+<g class="of-n"><rect x="30" y="55" width="170" height="80" rx="14"/><text class="t" x="46" y="88">Richiesta</text><text class="s" x="46" y="110">dal centro, in chat</text></g>
+<g class="of-n of-core"><rect x="250" y="45" width="190" height="100" rx="14"/><text class="t" x="266" y="88">Agente AI</text><text class="s" x="266" y="110">capisce e verifica</text></g>
+<g class="of-n of-br"><rect x="250" y="225" width="190" height="90" rx="14"/><text class="t" x="266" y="262">Brain dei centri</text><text class="s" x="266" y="284">procedure e casi risolti</text></g>
+<g class="of-n"><rect x="495" y="55" width="190" height="80" rx="14"/><text class="t" x="511" y="88">Controllo passi</text><text class="s" x="511" y="110">gestionale, sola lettura</text></g>
+<g class="of-d"><path d="M790,41L844,95L790,149L736,95Z"/><text x="790" y="101" text-anchor="middle">Procedura?</text></g>
+<g class="of-n of-ok"><rect x="870" y="55" width="122" height="80" rx="14"/><text class="t" x="884" y="88">Risposta</text><text class="s" x="884" y="110">con il link</text></g>
+<g class="of-n of-ko"><rect x="685" y="225" width="210" height="90" rx="14"/><text class="t" x="701" y="262">Ticket all'operatore</text><text class="s" x="701" y="284">salta chi è assente</text></g>
+<g class="of-n"><rect x="685" y="400" width="210" height="80" rx="14"/><text class="t" x="701" y="433">Caso risolto</text><text class="s" x="701" y="455">proposta «prima / ora»</text></g>
+<g class="of-n of-ok"><rect x="460" y="400" width="180" height="80" rx="14"/><text class="t" x="476" y="433">Admin approva</text><text class="s" x="476" y="455">entra nel brain</text></g>
+<text class="of-y" x="857" y="82" text-anchor="middle">SÌ</text><text class="of-x" x="804" y="192">NO</text><text class="of-y of-sm" x="402" y="505" text-anchor="middle">IL BRAIN IMPARA</text>
+<circle r="7" class="of-dot"><animateMotion dur="8s" repeatCount="indefinite" path="M115,95H345H590H790H930"/></circle>
+<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="3s" dur="0.01s" fill="freeze"/><animateMotion dur="10s" begin="3s" repeatCount="indefinite" path="M115,95H345H590H790V270V440H550H345V270"/></circle>
+<circle r="6" class="of-dot of-dot--br"><animateMotion dur="3s" repeatCount="indefinite" path="M345,145V225V145"/></circle>
+</svg></div></div><div><span class="cs-st">In collaudo</span><h2 class="cs-name">OrientaCampus</h2><p class="cs-line">Un ente di formazione con circa 300 centri affiliati e un sapere che vive nella testa di poche persone. Stiamo costruendo un brain che lo raccolga, lo metta al lavoro e impari dai casi risolti.</p><dl class="cs-story"><dt>Il problema</dt><dd>Le richieste dei centri arrivano per telefono, WhatsApp ed email. Le stesse domande tornano di continuo, spesso su blocchi già noti, e finiscono sulla persona sbagliata. Quando qualcuno risolve un caso nuovo, la soluzione non resta da nessuna parte.</dd><dt>Cosa abbiamo costruito</dt><dd>Un solo punto d'ingresso: il centro scrive come su WhatsApp. Un agente AI legge il brain dei centri e controlla la pratica passo per passo sul gestionale, in sola lettura. È progettato per rispondere solo quando trova il passo bloccato e conosce la procedura, con il link al record da sistemare; negli altri casi apre un ticket per l'operatore giusto, saltando chi è assente.</dd><dt>Le decisioni che rende possibili</dt><dd>Ogni caso risolto diventerà una proposta di aggiornamento «prima / ora», e un responsabile deciderà se entra nel brain. Il sapere crescerà con il lavoro e resterà all'ente, e la direzione potrà vedere quali richieste sono aperte, chi le segue e da quanto aspettano.</dd></dl><ul class="cs-chips"><li>Company brain</li><li>Agente AI con verifiche</li><li>Ticket e assegnazione</li><li>Brain che impara</li></ul></div></article>
+<article class="cs-stage reveal" id="gestionale-la"><div class="cs-vis"><div class="cs-gest"><span class="gw-win"><span class="gw-bar"><i></i><i></i><i></i><u>gestionale L&amp;A</u></span><img src="../assets/portfolio/gestionale-la.jpg" alt="Schermata del gestionale L&amp;A con i dati oscurati"></span><span class="gw-phone" aria-hidden="true"><span class="gw-notch"></span><span class="gw-head"><b>L&amp;A</b><span>L&amp;A Bot<small>bot</small></span></span><span class="gw-chat"><span class="m me">/giornata</span><span class="m bot"><b>Domani</b> · 3 squadre<br><em>Squadra A</em> · <i class="cz">Cantiere scuola</i> · 07:30<br><em>Squadra B</em> · <i class="cz">Manutenzione Rossi</i> · 08:00</span><span class="m bot">Righe da confermare: <b>2</b></span><span class="gw-btns"><u>Conferma</u><u>Apri gestionale</u></span></span></span></div></div><div><span class="cs-st cs-st--ok">In uso</span><h2 class="cs-name">Gestionale L&amp;A Impianti</h2><p class="cs-line">Un'impresa di impianti idraulici e climatizzazione che ora vede quanto vale e quanto incassa ogni lavoro, mentre è ancora aperto.</p><dl class="cs-story"><dt>Il problema</dt><dd>Preventivi, lavori, squadre e incassi stavano in posti diversi. Per sapere come andava una commessa bisognava ricostruirla a mano, e le giornate delle squadre si organizzavano a telefonate e messaggi.</dd><dt>Cosa abbiamo costruito</dt><dd>Un gestionale su misura in cui il lavoro nasce dal preventivo e si porta dietro giornate, materiali, costi e incassi. Un bot su Telegram prepara la giornata delle squadre e chiede conferma sulle righe da sistemare. La segreteria lavora senza vedere i costi, il titolare vede tutto.</dd><dt>Le decisioni che rende possibili</dt><dd>Valore pattuito e incassi di ogni lavoro sono sempre a confronto. Il titolare decide su preventivi, priorità e personale guardando i numeri veri, non ricostruendoli a memoria.</dd></dl><ul class="cs-chips"><li>Gestionale su misura</li><li>Bot Telegram per le squadre</li><li>Valore e incassi per lavoro</li><li>Ruoli e permessi</li></ul></div></article>
+<article class="cs-stage reveal" id="3card"><div class="cs-vis"><div class="cs-frame"><div class="cs-bar"><i></i><i></i><i></i><span><a href="https://3card.3-lab.it" target="_blank" rel="noopener">3card.3-lab.it</a></span></div><video data-rate="2" src="../assets/portfolio/3card.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Anteprima di 3Card"></video></div></div><div><span class="cs-st">Nostro prodotto</span><h2 class="cs-name">3Card</h2><p class="cs-line">Una fidelity card digitale per bar, ristoranti e negozi. Il premio è per il cliente, il valore è per il titolare.</p><dl class="cs-story"><dt>Il problema</dt><dd>Un locale conosce i suoi clienti a memoria: chi viene spesso, chi è sparito, chi è passato una volta sola. Nessuno di questi numeri sta scritto da qualche parte.</dd><dt>Cosa abbiamo costruito</dt><dd>Una card nel wallet del telefono, con punti o timbri a ogni acquisto e premi a tappe. Dietro, la lista dei clienti con l'ultima visita ed email automatiche a chi non torna da 60 o 90 giorni.</dd><dt>Le decisioni che rende possibili</dt><dd>Il titolare vede quanti clienti tornano, quanti non si vedono da due mesi, quanti si sono iscritti e non sono più tornati. È il primo dato su cui decidere promozioni e richiami: il primo mattone di un company brain.</dd></dl><ul class="cs-chips"><li>Card nel wallet</li><li>Clienti e ultima visita</li><li>Email automatiche</li><li>Dati al titolare</li></ul></div></article>
+    </div>
   </div>
 </section>
 
@@ -155,21 +164,6 @@ body{--f-display:'Inter',ui-sans-serif,system-ui,sans-serif;--f-serif:'Instrumen
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>e.target.classList.add('rn-on'),1100))}),{threshold:.6});
   els.forEach(e=>io.observe(e));
 })();
-</script>
-<script>
-/* Con «Per chi» = medici (scelta della home) il primo progetto è Medico Musone; Valentino resta sempre ultimo. */
-try{if(localStorage.getItem('per')==='medici'){var l=document.querySelector('.cs-list'),m=[].filter.call(l.children,function(a){return a.querySelector('.cs-name').textContent==='Medico Musone'})[0];if(m)l.insertBefore(m,l.firstChild);}}catch(e){}
-</script>
-<script>
-/* L&A: sito (che scorre) o CRM. Il sito è il primo, il CRM si vede con un clic. */
-document.querySelectorAll('.cs-sw').forEach(function(w){
-  w.querySelectorAll('.cs-tabs button').forEach(function(b){
-    b.addEventListener('click',function(){
-      w.querySelectorAll('[data-v]').forEach(function(v){v.hidden=v.dataset.v!==b.dataset.t;var m=v.querySelector('video');if(m){v.hidden?m.pause():m.play().catch(function(){})}});
-      w.querySelectorAll('.cs-tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
-    });
-  });
-});
 </script>
 <script src="../assets/casestudy.js" defer></script>
 <script src="../assets/prenota.js" defer></script>

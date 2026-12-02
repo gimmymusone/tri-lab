@@ -21,7 +21,8 @@ SERVIZI_SLUG = ["business-plan", "automazioni", "company-brain", "gestionali", "
 SERVIZI_VECCHI = ["strategia", "mercato", "processi", "budget", "costi", "cruscotto"]  # slug dell'epoca degli 11 servizi
 SERVIZI_TITOLI = ["Business planning", "Automazioni agentiche", "Company brain e AI operating system",
                   "Gestionali automatizzati", "Sito web", "Crescita e generazione clienti", "Contabilità manageriale"]
-PROGETTI = ["L&A Impianti", "OrientaCampus", "Medico Musone", "Salzillo Costruzioni", "Valentino Immobiliare"]
+PROGETTI = ["OrientaCampus", "Gestionale L&A Impianti", "3Card"]  # dal 2/12/2026: solo i casi sul company brain e sulle decisioni informate
+PROGETTI_VECCHI = ["Salzillo Costruzioni", "Dott. Musone", "Medico Musone", "Valentino Immobiliare", "Pivot"]
 
 PRESENZA = [
     # restyling 09: Piano, Execution e Bussola non sono più pagine: restano solo i redirect dei vecchi indirizzi
@@ -46,14 +47,16 @@ PRESENZA = [
            ["prima su di noi", "Tappe del nostro modo di lavorare"], attiva=True),
     Regola("home: sezione AI con rimando a /ai", HOME, "link", [AI], attiva=True),
     # spec nuovo sito: home: case study, autonomia, CTA, contatti
-    Regola("home: 3 progetti in evidenza", HOME, "contiene", ["3Card", "Salzillo Costruzioni", "Dott. Musone", "L&A Impianti", "Gestionale L&A", "Valentino Immobiliare", "Pivot", "OrientaCampus"], attiva=True),
+    Regola("home: 3 progetti in evidenza, nell'ordine", HOME, "ordine", PROGETTI, attiva=True),
+    Regola("home: portfolio a semiruota (schede leggibili anche senza JavaScript)", HOME, "classi", ["pf-host", "pf-card"], attiva=True),
     Regola("home: rimando a /case-study", HOME, "link", [CASE], attiva=True),
     Regola("home: competenze dei soci", HOME, "contiene",
            ["economisti", "ingegnere gestionale", "Step del framework A3, applicati a ogni progetto"], attiva=True),
     Regola("nuova home: sezione Autonomia vecchia assente", HOME, "assente",
            ["Ti lasciamo metodo e strumenti per andare avanti", "anche senza di noi</h2>"], attiva=True),
     Regola("home: sede nei contatti", HOME, "contiene", ["Marcianise"], attiva=True),
-    Regola("home: link a 3card.3-lab.it", HOME, "contiene", ["3card.3-lab.it"], attiva=True),
+    Regola("home e /case-study: vecchi progetti del portfolio assenti", HOME, "assente", PROGETTI_VECCHI, attiva=True),
+    Regola("home: «sette servizi» assente (struttura cambiata il 2/12/2026)", HOME, "assente", ["sono sette", "sette servizi", "7 servizi"], attiva=True),
     # spec nuovo sito: /ai
     Regola("/ai: attraversa i tre pilastri", AI, "contiene", ["Piano", "Execution", "Bussola"], attiva=True),
     Regola("/ai: CSS condiviso", AI, "link", ["assets/pilastro.css"], attiva=True),
@@ -65,8 +68,12 @@ PRESENZA = [
     Regola("/ai: agenti spiegati, company brain, CTA", AI, "contiene",
            ["Agente AI", "company brain", "AI operating system", "Prenota una call conoscitiva"], attiva=True),
     # spec nuovo sito: /case-study
-    Regola("/case-study: 5 progetti", CASE, "contiene", PROGETTI, attiva=True),
-    Regola("/case-study: progetti nell'ordine scelto da Andrea (19/10, Valentino sempre ultimo)", CASE, "ordine", ["OrientaCampus", "L&A Impianti", "Salzillo Costruzioni", "Medico Musone", "Valentino Immobiliare"], attiva=True),
+    Regola("/case-study: 3 progetti nell'ordine scelto da Andrea (2/12/2026)", CASE, "ordine", PROGETTI, attiva=True),
+    Regola("/case-study: vecchi progetti assenti", CASE, "assente", PROGETTI_VECCHI, attiva=True),
+    Regola("OrientaCampus è in collaudo: niente frasi da sistema già in uso", CASE, "assente", ["risponde da solo", "Ora vive in un brain"], attiva=True),
+    Regola("home: OrientaCampus in collaudo, niente frasi da sistema già in uso", HOME, "assente", ["risponde da solo", "Ora un agente AI"], attiva=True),
+    Regola("/case-study: ancore dei progetti linkate dalla home", CASE, "id", ["orientacampus", "gestionale-la", "3card"], attiva=True),
+    Regola("/case-study: link a 3card.3-lab.it", CASE, "contiene", ["3card.3-lab.it"], attiva=True),
     Regola("/case-study: CSS condiviso", CASE, "link", ["assets/pilastro.css"], attiva=True),
     Regola("/case-study: CTA call conoscitiva", CASE, "contiene", ["Prenota una call conoscitiva"], attiva=True),
 ]
@@ -149,7 +156,7 @@ NUOVA_HOME = [
     # ticket 10 — ordine complessivo delle sezioni
     Regola("nuova home: ordine delle sezioni", HOME, "ordine",
            ["Ingegneria, economia ed AI agentica",
-            "Automazioni agentiche", "Il nostro framework A3", "Qual è il ruolo dell'AI?", "Valentino Immobiliare",
+            "Automazioni agentiche", "Il nostro framework A3", "Qual è il ruolo dell'AI?", "Il nostro portfolio",
             "ingegnere gestionale", "Hai ancora domande?", "30 minuti"], attiva=True),
 ]
 

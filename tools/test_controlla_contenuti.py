@@ -272,7 +272,7 @@ SEZIONI = [  # nuova home, in ordine di pagina
     ("ai", "Qual è il ruolo dell'AI? Sopra il company brain, l'AI agentica esegue i compiti ripetitivi. "
            "Chi aspetta continua a spendere ore preziose. "
            "Scopri come lavora l'AI"),
-    ("case", "Il nostro portfolio. Valentino Immobiliare"),
+    ("case", "Il nostro portfolio. OrientaCampus"),
     ("chi", "economisti ingegnere gestionale"),
     ("faq", "Hai ancora domande? Scrivici. " + " ".join(q + " " + a for q, a in FAQ_QA)),
     ("call", "gratuita 30 minuti"),

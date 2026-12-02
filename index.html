@@ -117,7 +117,7 @@
       "name": "Posso prendere solo una parte?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. I servizi sono sette e si attivano insieme o separatamente: puoi partire dal solo business plan o dal solo cruscotto. Danno il meglio insieme, ma non sei obbligato a prenderli tutti."
+        "text": "Sì. Si parte sempre da un'analisi iniziale: mappiamo i processi e troviamo dove il lavoro si ferma. Da lì scegli tu: il percorso completo, che porta l'AI in azienda e costruisce il company brain, oppure un solo servizio tra automazioni di processo, controllo costi e contabilità manageriale, crescita e generazione clienti. Danno il meglio insieme, ma non sei obbligato a prenderli tutti."
       }
     },
     {
@@ -1628,64 +1628,12 @@ html.sv-lock,html.sv-lock body{overflow:hidden}
 .cs-more{display:block;text-align:center}
 
 
-/* ================= PORTFOLIO: RUOTA (scroll nativo: la pagina scorre, la ruota gira) ================= */
-html{scroll-snap-type:y proximity}
-.ww-pin{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:100vh;height:100svh}
-.ww-pin.open{height:calc(100vh + var(--n) * 55vh);height:calc(100svh + var(--n) * 55svh)}
-.ww-pin:not(.open) .ww-snap,.ww-pin:not(.open) .ww-index{display:none}
-.ww-open{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:200;font-size:16px;padding:16px 30px;white-space:nowrap}
-.ww-label{display:none}
-.ww-snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
-.ww{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;user-select:none;-webkit-user-select:none}
-.ww-stage{position:absolute;inset:0}
-.ww-wheel{position:absolute;top:50%;left:50%;transform-style:preserve-3d}
-.ww-card{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-decoration:none;color:inherit}
+/* ================= PORTFOLIO: facce delle anteprime (ruota in assets/portfolio.css) ================= */
 .ww-face{position:relative;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#e9e9e9;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
 .ww-face video,.ww-face img.cv{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ww-act{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:100px;font-size:11px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}
 .ww-act svg{width:10px;height:10px}
-.ww-card:hover .ww-act,.ww-card:focus-visible .ww-act{opacity:1;transform:none}
-.ww-label{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--f-sans);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
-/* logo del progetto davanti, a sinistra: una riga sola, mai sopra la card */
-.ww-logos{position:absolute;left:4vw;top:50%;width:min(21vw,340px);height:0;pointer-events:none}
-.wl{position:absolute;left:0;top:0;width:100%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;flex-wrap:nowrap;white-space:nowrap;opacity:0;transition:opacity .4s ease;font-family:var(--f-sans);color:var(--ink)}
-.wl.on{opacity:1}
-.wl img{display:block;max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
-.wl img.tall{max-height:84px}
-.wl img.half{max-width:52%}
-.wl img[src$="pivot.png"]{max-width:64%}
-.wl b{font-weight:600;font-size:clamp(14px,1.5vw,21px);letter-spacing:-.01em}
-.wm-3card{font:400 clamp(44px,5vw,76px)/1 var(--f-anton);letter-spacing:.01em}
-.wm-3card i{font-style:normal;color:var(--volt)}
-.wm-oc{font:600 clamp(24px,2.6vw,38px)/1 var(--f-sans);letter-spacing:-.03em}
-.wm-oc i{font-style:normal;color:var(--volt-deep)}
-.ww-index{position:absolute;top:50%;right:2.2vw;transform:translateY(-50%);margin:0;padding:0;list-style:none;text-align:right;line-height:1.8;color:var(--smoke)}
-.ww-index button{all:unset;cursor:pointer;transition:color .2s}
-.ww-index button:hover,.ww-index button.on{color:var(--ink)}
-.ww-index button.on{font-weight:600}
-.ww-index button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-@media(max-width:760px){.ww-wheel{top:45%}.ww-index{display:none}.ww-logos{left:0;right:0;top:auto;bottom:3%;width:auto;display:grid;place-items:center}.wl{left:50%;width:auto;max-width:86%;transform:translate(-50%,-50%)}}
-
-/* Portfolio su telefono: niente ruota 3D, ma un elenco verticale (logo, anteprima, link) che si apre col pulsante */
-.ww-pin.m{height:auto;width:auto;margin-left:0}
-.ww-pin.m .ww,.ww-pin.m .ww-snap{display:none}
-.wm{padding:8px 0 4px;text-align:center}
-.wm-open{font-size:16px;padding:16px 30px}
-.wm-list{display:grid;gap:22px;margin-top:6px;text-align:left}
-.wm-list[hidden]{display:none}
-.wm-c{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:16px;box-shadow:0 18px 40px -26px rgba(0,0,0,.35);animation:wmIn .5s cubic-bezier(.16,1,.3,1) both}
-@keyframes wmIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.wm-logo{display:flex;align-items:center;min-height:54px;margin-bottom:12px}
-.wm-logo .wl{position:static!important;transform:none!important;opacity:1!important;width:auto!important;max-width:100%;left:auto;top:auto}
-.wm-logo .wl img{max-height:48px;max-width:150px}
-.wm-logo .wl img.tall{max-height:48px}
-.wm-logo .wm-3card{font-size:40px}.wm-logo .wm-oc{font-size:28px}
-.wm-media{position:relative;display:block;aspect-ratio:1.6;border-radius:14px;overflow:hidden;background:#e9e9e9;text-decoration:none;color:inherit}
-.wm-media .ww-face{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none}
-.wm-media .ww-act{display:none}
-.wm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.wm-foot b{font:600 16px var(--f-sans);letter-spacing:-.01em}
-.wm-foot .btn{padding:10px 18px;font-size:14px;flex:none}
+.pf-m[aria-current="true"]:hover .ww-act,.pf-m[aria-current="true"]:focus-visible .ww-act{opacity:1;transform:none}
 /* OrientaCampus: flusso */
 .ww-oc{background:#fff;display:grid;place-items:center;padding:3%}
 .of{width:100%;height:auto;display:block}
@@ -1702,6 +1650,8 @@ html{scroll-snap-type:y proximity}
 .of-sm{font-size:11px;letter-spacing:.06em}
 .of-y{fill:#067a41}.of-x{fill:#ff3b30}
 .of-dot{fill:#0aa859}.of-dot--ko{fill:#ff3b30}.of-dot--br{fill:#6a8cff}
+.of-learn{fill:none;stroke:#0aa859;stroke-width:2.5}
+.of-br rect{stroke:#6a8cff;stroke-width:2}
 
 /* Gestionale L&A: schermata con dati oscurati + telefono con bot Telegram */
 .ww-gest{background:linear-gradient(135deg,#eaf1f9,#f7f9fc)}
@@ -1788,8 +1738,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
 <link rel="stylesheet" href="assets/casestudy.css">
 <link rel="stylesheet" href="assets/cosa-facciamo.css">
+<link rel="stylesheet" href="assets/portfolio.css">
 <link rel="stylesheet" href="assets/hero.css">
 <link rel="stylesheet" href="assets/company-brain.css">
+<link rel="stylesheet" href="assets/mobile.css">
 <script>
 /* Aggiornamento della pagina (anche forzato): la chat riparte azzerata. */
 try{var _n=performance.getEntriesByType('navigation')[0];if(_n&&_n.type==='reload'){['cw-hist','cw-fase','cw-prof'].forEach(function(k){sessionStorage.removeItem(k)});localStorage.removeItem('per-scelto');localStorage.removeItem('per')}}catch(e){}
@@ -2029,45 +1981,31 @@ try{var _n=performance.getEntriesByType('navigation')[0];if(_n&&_n.type==='reloa
     <header class="sec-head reveal">
       <span class="sec-pill"><svg class="sec-pill-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 7h12"/></svg>Case study</span>
       <h2 class="sec-title">Il nostro <em>portfolio</em></h2>
-      <p class="sec-sub">Progetti reali, costruiti intorno ai processi di chi li usa: meno lavoro ripetitivo, più tempo per quello che conta.</p>
+      <p class="sec-sub">Progetti reali con un solo filo: il sapere dell'azienda raccolto in un posto e usato per decidere.</p>
     </header>
-    <div class="ww-pin" data-ww-pin style="--n:8">
-    <span class="ww-snap" style="top:calc(0 * 55svh)"></span><span class="ww-snap" style="top:calc(1 * 55svh)"></span><span class="ww-snap" style="top:calc(2 * 55svh)"></span><span class="ww-snap" style="top:calc(3 * 55svh)"></span><span class="ww-snap" style="top:calc(4 * 55svh)"></span><span class="ww-snap" style="top:calc(5 * 55svh)"></span><span class="ww-snap" style="top:calc(6 * 55svh)"></span><span class="ww-snap" style="top:calc(7 * 55svh)"></span><span class="ww-snap" style="top:calc(8 * 55svh)"></span>
-    <div class="ww" data-ww aria-label="Progetti in evidenza">
-      <div class="ww-stage">
-        <div class="ww-wheel">
-        <a class="ww-card" href="https://3card.3-lab.it" target="_blank" rel="noopener"><span class="ww-face"><video src="assets/portfolio/3card.mp4#t=0.1" data-rate="2" muted loop playsinline preload="metadata" aria-label="Anteprima del progetto 3Card"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il sito</span></span></a>
-        <a class="ww-card" href="https://salzillo-costruzioni.3-lab.it" target="_blank" rel="noopener"><span class="ww-face"><video src="assets/portfolio/salzillo.mp4#t=0.1" data-rate="2" muted loop playsinline preload="metadata" aria-label="Anteprima del progetto Salzillo Costruzioni"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il sito</span></span></a>
-        <a class="ww-card" href="https://dott.musone.3-lab.it" target="_blank" rel="noopener"><span class="ww-face"><video src="assets/portfolio/musone.mp4#t=0.1" data-rate="1.6" muted loop playsinline preload="metadata" aria-label="Anteprima del progetto Dott. Musone"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il sito</span></span></a>
-        <a class="ww-card" href="https://laimpianti.3-lab.it" target="_blank" rel="noopener"><span class="ww-face"><video src="assets/portfolio/laimpianti.mp4#t=0.1" data-rate="1.7" muted loop playsinline preload="metadata" aria-label="Anteprima del progetto L&amp;A Impianti"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il sito</span></span></a>
-        <a class="ww-card" href="https://lagestionale.3-lab.it" target="_blank" rel="noopener"><span class="ww-face ww-gest"><span class="gw-win"><span class="gw-bar"><i></i><i></i><i></i><u>lagestionale.3-lab.it</u></span><img src="assets/portfolio/gestionale-la.jpg" alt="Schermata del gestionale L&amp;A con i dati oscurati" loading="lazy"></span><span class="gw-phone" aria-hidden="true"><span class="gw-notch"></span><span class="gw-head"><b>L&amp;A</b><span>L&amp;A Bot<small>bot</small></span></span><span class="gw-chat"><span class="m me">/giornata</span><span class="m bot"><b>Domani</b> · 3 squadre<br><em>Squadra A</em> · <i class="cz">Cantiere scuola</i> · 07:30<br><em>Squadra B</em> · <i class="cz">Manutenzione Rossi</i> · 08:00</span><span class="m bot">Righe da confermare: <b>2</b></span><span class="gw-btns"><u>Conferma</u><u>Apri gestionale</u></span></span></span><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apri il sito</span></span></a>
-        <a class="ww-card" href="case-study/"><span class="ww-face"><video src="assets/portfolio/valentino.mp4#t=0.1" data-rate="1.3" muted loop playsinline preload="metadata" aria-label="Anteprima del progetto Valentino Immobiliare"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Vedi il caso</span></span></a>
-        <div class="ww-card"><span class="ww-face"><img class="cv" src="assets/portfolio/pivot-cover.jpg" alt="Anteprima del progetto Pivot: il tabellone con i prezzi dei drink" loading="lazy"></span></div>
-        <a class="ww-card" href="case-study/"><span class="ww-face ww-oc"><svg class="of" viewBox="0 0 1000 520" role="img" aria-label="Flusso: il ticket arriva all'agente AI, che consulta il company brain e risponde. Se il problema è risolto il cliente esce, altrimenti la richiesta passa al responsabile tecnico, che la risolve e il cliente esce soddisfatto.">
-<g class="of-ln"><path d="M200,250H250"/><path d="M345,300V360" class="of-brain"/><path d="M440,250H500"/><path d="M640,250H686"/><path d="M794,250H860"/><path d="M740,304V380"/><path d="M855,425H926V285"/><path d="M440,280C505,280 540,425 625,425"/></g>
-<g class="of-n"><rect x="30" y="215" width="170" height="70" rx="14"/><text class="t" x="46" y="247">Ticket in entrata</text><text class="s" x="46" y="268">email · chat · modulo</text></g>
-<g class="of-n of-core"><rect x="250" y="200" width="190" height="100" rx="14"/><text class="t" x="266" y="244">Agente AI centrale</text><text class="s" x="266" y="266">capisce la richiesta</text></g>
-<g class="of-n"><rect x="250" y="360" width="190" height="90" rx="14"/><text class="t" x="266" y="400">Company brain</text><text class="s" x="266" y="422">attinge a tutte le info</text></g>
-<g class="of-n"><rect x="500" y="215" width="140" height="70" rx="14"/><text class="t" x="516" y="247">Risposta</text><text class="s" x="516" y="268">al cliente subito</text></g>
-<g class="of-d"><path d="M740,196L794,250L740,304L686,250Z"/><text x="740" y="256" text-anchor="middle">Risolta?</text></g>
-<g class="of-n of-ok"><rect x="860" y="215" width="132" height="70" rx="14"/><text class="t" x="876" y="247">Cliente</text><text class="s" x="876" y="268">esce soddisfatto</text></g>
-<g class="of-n of-ko"><rect x="625" y="380" width="230" height="90" rx="14"/><text class="t" x="641" y="420">Responsabile tecnico</text><text class="s" x="641" y="442">smistata a chi è di competenza</text></g>
-<text class="of-y" x="827" y="240" text-anchor="middle">SÌ</text><text class="of-x" x="754" y="346">NO</text><text class="of-x of-sm" x="452" y="472">RICHIESTA STRAORDINARIA</text>
-<circle r="7" class="of-dot"><animateMotion dur="9s" repeatCount="indefinite" path="M115,250H345H570H740H920"/></circle>
-<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="4.5s" dur="0.01s" fill="freeze"/><animateMotion dur="9s" begin="4.5s" repeatCount="indefinite" path="M115,250H345H570H740V425H855H926V285"/></circle>
-<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="1s" dur="0.01s" fill="freeze"/><animateMotion dur="7s" begin="1s" repeatCount="indefinite" path="M115,250H345V280H440C505,280 540,425 625,425H700"/></circle>
-<circle r="6" class="of-dot of-dot--br"><animateMotion dur="3s" repeatCount="indefinite" path="M345,300V360V300"/></circle>
-</svg><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Vedi il caso</span></span></a>
-        </div>
+    <div class="pf-host" id="pf" role="group" aria-label="Progetti in evidenza">
+      <div class="pf">
+        <div class="pf-stage"><a class="pf-m" href="case-study/#orientacampus" aria-label="OrientaCampus: leggi il caso"><span class="ww-face ww-oc"><svg class="of" viewBox="0 0 1000 520" role="img" aria-label="Flusso: il centro scrive in chat, l'agente AI consulta il brain dei centri e controlla i passi della pratica sul gestionale in sola lettura. Se trova il passo bloccato e conosce la procedura risponde con il link al record da sistemare; altrimenti apre un ticket all'operatore giusto, saltando chi è assente. Il caso risolto diventa una proposta di aggiornamento: l'admin la approva e il brain impara.">
+<g class="of-ln"><path d="M200,95H250"/><path d="M345,145V225" class="of-brain"/><path d="M440,95H495"/><path d="M685,95H736"/><path d="M844,95H870"/><path d="M790,149V225"/><path d="M790,315V400"/><path d="M685,440H640"/></g>
+<path class="of-learn" d="M460,440H345V315"/>
+<g class="of-n"><rect x="30" y="55" width="170" height="80" rx="14"/><text class="t" x="46" y="88">Richiesta</text><text class="s" x="46" y="110">dal centro, in chat</text></g>
+<g class="of-n of-core"><rect x="250" y="45" width="190" height="100" rx="14"/><text class="t" x="266" y="88">Agente AI</text><text class="s" x="266" y="110">capisce e verifica</text></g>
+<g class="of-n of-br"><rect x="250" y="225" width="190" height="90" rx="14"/><text class="t" x="266" y="262">Brain dei centri</text><text class="s" x="266" y="284">procedure e casi risolti</text></g>
+<g class="of-n"><rect x="495" y="55" width="190" height="80" rx="14"/><text class="t" x="511" y="88">Controllo passi</text><text class="s" x="511" y="110">gestionale, sola lettura</text></g>
+<g class="of-d"><path d="M790,41L844,95L790,149L736,95Z"/><text x="790" y="101" text-anchor="middle">Procedura?</text></g>
+<g class="of-n of-ok"><rect x="870" y="55" width="122" height="80" rx="14"/><text class="t" x="884" y="88">Risposta</text><text class="s" x="884" y="110">con il link</text></g>
+<g class="of-n of-ko"><rect x="685" y="225" width="210" height="90" rx="14"/><text class="t" x="701" y="262">Ticket all'operatore</text><text class="s" x="701" y="284">salta chi è assente</text></g>
+<g class="of-n"><rect x="685" y="400" width="210" height="80" rx="14"/><text class="t" x="701" y="433">Caso risolto</text><text class="s" x="701" y="455">proposta «prima / ora»</text></g>
+<g class="of-n of-ok"><rect x="460" y="400" width="180" height="80" rx="14"/><text class="t" x="476" y="433">Admin approva</text><text class="s" x="476" y="455">entra nel brain</text></g>
+<text class="of-y" x="857" y="82" text-anchor="middle">SÌ</text><text class="of-x" x="804" y="192">NO</text><text class="of-y of-sm" x="402" y="505" text-anchor="middle">IL BRAIN IMPARA</text>
+<circle r="7" class="of-dot"><animateMotion dur="8s" repeatCount="indefinite" path="M115,95H345H590H790H930"/></circle>
+<circle r="7" class="of-dot of-dot--ko" opacity="0"><animate attributeName="opacity" to="1" begin="3s" dur="0.01s" fill="freeze"/><animateMotion dur="10s" begin="3s" repeatCount="indefinite" path="M115,95H345H590H790V270V440H550H345V270"/></circle>
+<circle r="6" class="of-dot of-dot--br"><animateMotion dur="3s" repeatCount="indefinite" path="M345,145V225V145"/></circle>
+</svg><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Leggi il caso</span></span></a><a class="pf-m" href="case-study/#gestionale-la" aria-label="Gestionale L&amp;A Impianti: leggi il caso"><span class="ww-face ww-gest"><span class="gw-win"><span class="gw-bar"><i></i><i></i><i></i><u>gestionale L&amp;A</u></span><img src="assets/portfolio/gestionale-la.jpg" alt="Schermata del gestionale L&amp;A con i dati oscurati" loading="lazy"></span><span class="gw-phone" aria-hidden="true"><span class="gw-notch"></span><span class="gw-head"><b>L&amp;A</b><span>L&amp;A Bot<small>bot</small></span></span><span class="gw-chat"><span class="m me">/giornata</span><span class="m bot"><b>Domani</b> · 3 squadre<br><em>Squadra A</em> · <i class="cz">Cantiere scuola</i> · 07:30<br><em>Squadra B</em> · <i class="cz">Manutenzione Rossi</i> · 08:00</span><span class="m bot">Righe da confermare: <b>2</b></span><span class="gw-btns"><u>Conferma</u><u>Apri gestionale</u></span></span></span><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Leggi il caso</span></span></a><a class="pf-m" href="case-study/#3card" aria-label="3Card: leggi il caso"><span class="ww-face"><video src="assets/portfolio/3card.mp4#t=0.1" data-rate="2" muted loop playsinline preload="metadata" aria-label="Anteprima di 3Card"></video><span class="ww-act" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Leggi il caso</span></span></a></div>
+        <div class="pf-side"><div class="pf-cards"><article class="pf-card"><p class="pf-no"><b>01</b><i></i><em>di 03</em><span class="pf-st">In collaudo</span></p><h3 class="pf-name">OrientaCampus</h3><p class="pf-k">Ente di formazione · circa 300 centri affiliati</p><p class="pf-d">Le risposte vivono nella testa di poche persone. Stiamo collaudando un brain dei centri con un agente AI che controlla la pratica passo per passo: è progettato per rispondere quando conosce la procedura e passare il caso alla persona giusta quando non la conosce. Ogni caso risolto insegnerà qualcosa al brain.</p><ul class="pf-ch"><li>Company brain</li><li>Agente AI</li><li>Brain che impara</li></ul><a class="btn pf-go" href="case-study/#orientacampus">Approfondisci il caso <span class="arrow" aria-hidden="true">→</span></a></article><article class="pf-card"><p class="pf-no"><b>02</b><i></i><em>di 03</em><span class="pf-st ok">In uso</span></p><h3 class="pf-name">Gestionale L&amp;A Impianti</h3><p class="pf-k">Impianti idraulici e climatizzazione</p><p class="pf-d">Preventivi, lavori, squadre e incassi in un unico gestionale, con un bot su Telegram per le giornate. Il titolare vede valore e incassi di ogni lavoro mentre è ancora aperto, e decide su quei numeri.</p><ul class="pf-ch"><li>Gestionale su misura</li><li>Bot per le squadre</li><li>Numeri per lavoro</li></ul><a class="btn pf-go" href="case-study/#gestionale-la">Approfondisci il caso <span class="arrow" aria-hidden="true">→</span></a></article><article class="pf-card"><p class="pf-no"><b>03</b><i></i><em>di 03</em><span class="pf-st">Nostro prodotto</span></p><h3 class="pf-name">3Card</h3><p class="pf-k">Fidelity card digitale per locali</p><p class="pf-d">Il premio è per il cliente, il valore è per il titolare: chi sono i clienti, quando sono venuti l'ultima volta, chi non torna da due mesi. Il primo dato su cui decidere.</p><ul class="pf-ch"><li>Card nel wallet</li><li>Clienti e ultima visita</li><li>Dati al titolare</li></ul><a class="btn pf-go" href="case-study/#3card">Approfondisci il caso <span class="arrow" aria-hidden="true">→</span></a></article></div></div>
       </div>
-      <div class="ww-label" aria-hidden="true">Portfolio</div>
-      <button type="button" class="btn ww-open">Vedi il portfolio <span class="arrow" aria-hidden="true">→</span></button>
-      <div class="ww-logos" aria-hidden="true"><span class="wl"><span class="wm-3card">3<i>-</i>CARD</span></span><span class="wl"><img src="assets/portfolio/logos/salzillo.jpg" alt=""><b>Salzillo Costruzioni</b></span><span class="wl"><img src="assets/portfolio/logos/musone.svg" alt="" class="tall"><b>Dott. Musone</b></span><span class="wl"><img src="assets/portfolio/logos/la.png" alt=""></span><span class="wl"><img src="assets/portfolio/logos/la.png" alt="" class="half"><b>Gestionale</b></span><span class="wl"><img src="assets/portfolio/logos/valentino.png" alt=""></span><span class="wl"><img src="assets/portfolio/logos/pivot.png" alt=""></span><span class="wl"><span class="wm-oc">Orienta<i>Campus</i></span></span></div>
-      <div class="ww-title sr-only" aria-live="polite"></div>
-      <ol class="ww-index"><li><button type="button" data-i="0">3Card</button></li><li><button type="button" data-i="1">Salzillo Costruzioni</button></li><li><button type="button" data-i="2">Dott. Musone</button></li><li><button type="button" data-i="3">L&amp;A Impianti</button></li><li><button type="button" data-i="4">Gestionale L&amp;A</button></li><li><button type="button" data-i="5">Valentino Immobiliare</button></li><li><button type="button" data-i="6">Pivot</button></li><li><button type="button" data-i="7">OrientaCampus</button></li></ol>
     </div>
-    </div>
-    <a class="cs-more" href="case-study/">Tutti i progetti →</a>
+    <a class="cs-more" href="case-study/">Tutti i dettagli dei progetti →</a>
   </div>
 </section>
 
@@ -2163,7 +2101,7 @@ try{var _n=performance.getEntriesByType('navigation')[0];if(_n&&_n.type==='reloa
       </li>
       <li class="glass faq-item reveal">
         <h3><button type="button" class="faq-q" id="faq-q8" aria-expanded="false" aria-controls="faq-a8"><span>Posso prendere solo una parte?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
-        <div class="faq-a" id="faq-a8" hidden><p>Sì. I servizi sono sette e si attivano insieme o separatamente: puoi partire dal solo business plan o dal solo cruscotto. Danno il meglio insieme, ma non sei obbligato a prenderli tutti.</p></div>
+        <div class="faq-a" id="faq-a8" hidden><p>Sì. Si parte sempre da un'analisi iniziale: mappiamo i processi e troviamo dove il lavoro si ferma. Da lì scegli tu: il percorso completo, che porta l'AI in azienda e costruisce il company brain, oppure un solo servizio tra automazioni di processo, controllo costi e contabilità manageriale, crescita e generazione clienti. Danno il meglio insieme, ma non sei obbligato a prenderli tutti.</p></div>
       </li>
       <li class="glass faq-item reveal">
         <h3><button type="button" class="faq-q" id="faq-q9" aria-expanded="false" aria-controls="faq-a9"><span>E se dopo il lavoro non ho una persona che gestisce gli strumenti?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
@@ -2645,127 +2583,6 @@ document.querySelectorAll('.faq-q').forEach(function(b){
 })();
 </script>
 <script>
-/* Portfolio: ruota. Scroll nativo: la sezione è alta N passi e la ruota resta fissa (sticky); lo scroll decide `turn`.
-   0 = anello, 1 = tamburo con il primo progetto davanti, ogni intero in più = un progetto avanti.
-   Un rAF scrive i transform sul DOM. Geometria portata da WorksWheel (21st.dev), senza blocco della rotella. */
-(function(){
-  const root=document.querySelector('[data-ww]'),pin=document.querySelector('[data-ww-pin]'); if(!root||!pin) return;
-  const stage=root.querySelector('.ww-stage'),wheel=root.querySelector('.ww-wheel');
-  const label=root.querySelector('.ww-label'),title=root.querySelector('.ww-title'),logosBox=root.querySelector('.ww-logos'),index=root.querySelector('.ww-index'),openBtn=root.querySelector('.ww-open');
-  let cards,faces,vids,logos,btns;
-  const O={c:[].slice.call(wheel.querySelectorAll('.ww-card')),l:[].slice.call(logosBox.querySelectorAll('.wl')),b:[].slice.call(index.querySelectorAll('li'))};
-  function collect(){cards=[].slice.call(wheel.querySelectorAll('.ww-card'));faces=cards.map(c=>c.firstElementChild);vids=faces.map(f=>f.querySelector('video'));logos=[].slice.call(logosBox.querySelectorAll('.wl'));btns=[].slice.call(index.querySelectorAll('button'));}
-  collect();
-  if(matchMedia('(max-width:760px)').matches){   // telefono: elenco verticale al posto della ruota
-    pin.classList.add('m');
-    const KEYS=['3card','salzillo','musone','laimpianti','gestionale','valentino','pivot','oc'],ORD=['oc','gestionale','3card','pivot','salzillo','laimpianti','musone','valentino'];   // stesso ordine della ruota
-    const box=document.createElement('div');box.className='wm';
-    box.innerHTML='<button type="button" class="btn wm-open">Vedi il portfolio <span class="arrow" aria-hidden="true">→</span></button><div class="wm-list" hidden></div>';
-    pin.appendChild(box);
-    const list=box.querySelector('.wm-list'),opn=box.querySelector('.wm-open'),reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ord=ORD,built=false,io=null;
-    function build(){
-      list.innerHTML='';if(io)io.disconnect();
-      io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.play)return;if(e.isIntersecting&&!reduceM)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
-      for(let j=0;j<ord.length;j++){
-        const i=KEYS.indexOf(ord[j]),card=O.c[i],logo=O.l[i],name=O.b[i].textContent.trim(),href=card.getAttribute('href'),ext=card.target==='_blank';
-        const a=document.createElement('article');a.className='wm-c';a.style.animationDelay=(j*60)+'ms';
-        const lg=document.createElement('div');lg.className='wm-logo';lg.appendChild(logo.cloneNode(true));a.appendChild(lg);
-        const md=document.createElement(href?'a':'div');md.className='wm-media';if(href){md.href=href;if(ext){md.target='_blank';md.rel='noopener'}}
-        const face=card.firstElementChild.cloneNode(true);md.appendChild(face);a.appendChild(md);
-        const ft=document.createElement('div');ft.className='wm-foot';ft.innerHTML='<b></b>';ft.firstChild.textContent=name;
-        if(href){const l=document.createElement('a');l.className='btn';l.href=href;if(ext){l.target='_blank';l.rel='noopener'}l.innerHTML=(ext?'Apri il sito':'Vedi il caso')+' <span class="arrow" aria-hidden="true">→</span>';ft.appendChild(l)}
-        a.appendChild(ft);list.appendChild(a);
-        const v=face.querySelector('video');if(v){v.removeAttribute('autoplay');io.observe(v)}
-      }
-      built=true;
-    }
-    opn.addEventListener('click',()=>{if(!built)build();list.hidden=false;opn.hidden=true;setTimeout(()=>list.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'start'}),60)});
-    window.wwFirst=function(per){ord=per==='medici'?['musone'].concat(ORD.filter(x=>x!=='musone')):ORD;if(built)build()};
-    try{window.wwFirst(localStorage.getItem('per')||'generale')}catch(e){window.wwFirst('generale')}
-    return;
-  }
-  const N=cards.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CARD_H=.5,RATIO=1.6,STEP=40,DRUM=2.22,LENS=2.7,RING_R=.78,BOW=1.82,TITLE=.088,INDEX=.04,CULL=1.6,EASE=.085;
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,rad=d=>d*Math.PI/180;
-  let turn=0,target=0,active=-1,M=null,visible=false,frame=0,playing=-1;
-  // ordine per importanza: prima i lavori più rilevanti (flusso OrientaCampus, gestionale L&A), i siti dopo, Valentino sempre ultimo; con «Per chi» = medici apre il sito del dott. Musone
-  const KEYS=['3card','salzillo','musone','laimpianti','gestionale','valentino','pivot','oc'],ORD=['oc','gestionale','3card','pivot','salzillo','laimpianti','musone','valentino'];
-  window.wwFirst=function(per){
-    (per==='medici'?['musone'].concat(ORD.filter(x=>x!=='musone')):ORD).forEach(key=>{const i=KEYS.indexOf(key);wheel.appendChild(O.c[i]);logosBox.appendChild(O.l[i]);index.appendChild(O.b[i]);});
-    collect();if(playing>=0&&vids[playing]){}playing=-1;active=-1;
-  };
-
-  function measure(){
-    const w=stage.clientWidth,h=stage.clientHeight;
-    const ratio=w<760?1.12:RATIO,cw=Math.min(h*CARD_H*ratio,w*(w<760?.88:.56)),ch=cw/ratio; // telefono: card più alta, quasi a tutta larghezza
-    M={cw:cw,ch:ch,ringR:ch*RING_R,drumR:ch*DRUM,bow:ch*BOW,ringScale:clamp((2*Math.PI*ch*RING_R/N*.82)/(cw||1),.16,1)};
-    stage.style.perspective=(ch*LENS)+'px';
-    cards.forEach(c=>{c.style.width=cw+'px';c.style.height=ch+'px';c.style.marginLeft=(-cw/2)+'px';c.style.marginTop=(-ch/2)+'px';});
-    label.style.fontSize=(ch*TITLE)+'px';
-    index.style.fontSize=Math.max(11,ch*INDEX)+'px';
-  }
-  // lo scroll dà p in 0…N; la curva fa sostare la ruota su ogni progetto (niente posizioni a metà)
-  function fromScroll(){
-    if(!pin.classList.contains('open')){target=0;return}
-    const r=pin.getBoundingClientRect(),max=pin.offsetHeight-innerHeight;
-    const p=clamp(-r.top/max,0,1)*N,i=Math.floor(p),f=p-i;
-    target=i+f*f*(3-2*f);
-  }
-  const bowAt=deg=>-M.bow*(1-Math.cos(rad(deg)));
-  const place=(ringDeg,drumDeg,m)=>'translateX('+(m*bowAt(drumDeg))+'px) rotateZ('+((1-m)*ringDeg)+'deg) translateY('+(-(1-m)*M.ringR)+'px) rotateX('+(-m*drumDeg)+'deg) translateZ('+(m*M.drumR)+'px)';
-  function setActive(n){
-    active=n;title.textContent=btns[n].textContent;
-    btns.forEach((b,k)=>b.classList.toggle('on',k===n));
-    logos.forEach((l,k)=>l.classList.toggle('on',k===n));
-  }
-  // un solo video in riproduzione: quello davanti, sempre dall'inizio; gli altri fermi sul primo fotogramma
-  function video(n){
-    if(n===playing) return;
-    if(playing>=0&&vids[playing]){vids[playing].pause();vids[playing].currentTime=0;}
-    playing=n;
-    const v=n>=0?vids[n]:null;
-    if(v&&!reduce){v.currentTime=0;v.playbackRate=(+v.dataset.rate||1)*0.5;v.play().catch(()=>{});}
-  }
-  function draw(){
-    frame=visible?requestAnimationFrame(draw):0;
-    const gap=target-turn;
-    turn=Math.abs(gap)<.0005?target:turn+gap*(reduce?1:EASE);
-    const mr=clamp(turn,0,1),m=mr*mr*(3-2*mr),pos=Math.max(0,turn-1);
-    wheel.style.transform='translateZ('+(-m*M.drumR)+'px)';
-    for(let i=0;i<N;i++){
-      const d=i-pos,c=cards[i];
-      c.style.transform=place(d*(360/N),d*STEP,m);
-      // l'anello si dissolve nella card davanti, poi le vicine entrano ruotando dal tamburo: niente carte che si tagliano a metà
-      const ad=Math.abs(d),out=clamp((mr-.02)/.25,0,1),inn=clamp((mr-.62)/.38,0,1)*(1-clamp((ad-1.3)/.4,0,1));
-      c.style.opacity=ad<.5?'1':String(Math.max(1-out,inn));
-      c.style.zIndex=String(Math.round(100-Math.abs(d)*2));
-      faces[i].style.transform='scale('+lerp(M.ringScale,1,m)+')';
-      c.style.pointerEvents=(mr>.95&&ad<.5)?'auto':'none'; // chiuso o in rotazione: nessun link cliccabile
-    }
-    openBtn.style.opacity=1-clamp(mr*2.5,0,1);openBtn.style.pointerEvents=mr<.3?'auto':'none';
-    label.style.opacity=1-clamp(mr*2,0,1);logosBox.style.opacity=clamp((mr-.6)/.4,0,1);
-    const near=clamp(Math.round(pos),0,N-1);
-    if(near!==active) setActive(near);
-    video(mr>.95&&Math.abs(near-pos)<.12?near:-1);
-  }
-  function vai(i){
-    const h=document.documentElement;h.style.scrollSnapType='none'; // lo snap fermerebbe lo scorrimento a metà
-    pin.classList.add('open');
-    const top=pin.getBoundingClientRect().top+scrollY,max=pin.offsetHeight-innerHeight;
-    scrollTo({top:top+(i+1)/N*max,behavior:reduce?'auto':'smooth'});
-    setTimeout(()=>{h.style.scrollSnapType=''},1800);
-  }
-  index.addEventListener('click',e=>{const b=e.target.closest('button');if(b)vai(btns.indexOf(b));});
-  openBtn.addEventListener('click',()=>vai(0));
-  addEventListener('scroll',fromScroll,{passive:true});
-  try{window.wwFirst(localStorage.getItem('per')||'generale')}catch(e){window.wwFirst('generale')}
-  measure();fromScroll();setActive(0);
-  new ResizeObserver(()=>{measure();fromScroll();}).observe(stage);
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!frame)frame=requestAnimationFrame(draw);if(!visible)video(-1);},{threshold:0}).observe(pin);
-})();
-</script>
-<script>
 /* Per chi: il tipo di azienda cambia i dettagli dell'A3 (e ricorda la scelta). */
 (function(){
   var X={"produzione": [["Prodotti, linee e reparti coinvolti, e chi risponde di ciascuna linea"], ["Mappa del flusso dal materiale alla spedizione, con attese e giacenze", "Tempi e fermi macchina misurati, non stimati"], ["Dove si perde: attese, scarti, rilavorazioni, riattrezzaggi"], ["Magazzino e ordini collegati alla produzione: un solo dato per tutti"], ["Cambi da fare senza fermare la produzione, reparto per reparto"], ["Indicatori di linea, come efficienza e scarti, aggiornati da soli"]], "servizi": [["I servizi venduti e chi li eroga"], ["Mappa del percorso del cliente, dal primo contatto alla fattura", "Ore spese per attività: vendute, erogate, non fatturabili"], ["Dove le ore si perdono: richieste ripetute, passaggi tra persone, rifacimenti"], ["Pratiche e comunicazioni standard automatizzate: la persona resta sulle decisioni"], ["Ruoli chiari su chi segue quale cliente"], ["Margine per cliente e per servizio sempre visibile"]], "medici": [["Chi gestisce agenda, pazienti e amministrazione"], ["Mappa del percorso del paziente: prenotazione, visita, referto, pagamento", "Telefonate, disdette e buchi in agenda misurati"], ["Perché ci sono buchi e disdette tardive, e quali richieste ripetute assorbono la segreteria"], ["Prenotazioni e promemoria automatici, risposte standard alle richieste frequenti", "Dati dei pazienti trattati nel rispetto della privacy, con accessi regolati fin dall'inizio"], ["Messa in funzione senza toccare l'orario delle visite"], ["Una segreteria che regge anche in assenza del titolare"]], "ristorazione": [["Sala, cucina, magazzino e chi ne risponde"], ["Mappa di prenotazioni, ordini, acquisti e sprechi", "Coperti, scontrino medio e costi di cucina misurati"], ["Dove si perde margine: sprechi, ordini a occhio, ore di personale fuori dai picchi"], ["Prenotazioni collegate al magazzino, e una carta fedeltà digitale per far tornare i clienti"], ["Avvio fuori dai momenti di punta, non nel fine settimana"], ["Costo dei piatti e incassi per turno sotto controllo"]], "commercio": [["Punti vendita, canali e chi li gestisce"], ["Mappa di acquisti, magazzino, vendita e reso", "Giacenze, rotazione e clienti che tornano misurati"], ["Perché alcuni articoli restano fermi e altri finiscono"], ["Magazzino aggiornato a ogni vendita, e carta fedeltà digitale per far tornare i clienti"], ["Cambi fatti fuori da saldi e festività"], ["Riordini segnalati in automatico"]], "edilizia": [["Cantieri o commesse aperti e chi li segue"], ["Mappa della commessa: preventivo, cantiere, fatturazione", "Ore, materiali e preventivi contro il consuntivo, per commessa"], ["Dove la commessa perde margine: varianti, attese, materiali, rifacimenti"], ["Preventivi e consuntivi nello stesso gestionale, informazioni di cantiere in un posto solo"], ["Passaggi concordati cantiere per cantiere"], ["Margine per commessa visibile mentre il cantiere è ancora aperto"]]};
@@ -2776,7 +2593,7 @@ document.querySelectorAll('.faq-q').forEach(function(b){
     opts.forEach(function(x){x.setAttribute('aria-checked',x===o?'true':'false')});
     b.querySelector('[data-per-b]').textContent=o.dataset.s;
     document.querySelectorAll('[data-per-l]').forEach(function(e){e.textContent=o.dataset.l});
-    root.dataset.per=k;if(window.wwFirst)window.wwFirst(k);
+    root.dataset.per=k;
     lists.forEach(function(u,i){u.innerHTML=(X[k]&&X[k][i]||[]).map(function(t){return '<li>'+t+'</li>'}).join('')});
     try{localStorage.setItem('per',k)}catch(e){}
   }
@@ -2793,6 +2610,8 @@ document.querySelectorAll('.faq-q').forEach(function(b){
 </script>
 <script src="assets/hero.js" defer></script>
 <script src="assets/cosa-facciamo.js" defer></script>
+<script src="assets/portfolio.js" defer></script>
+<script src="assets/mobile.js" defer></script>
 <script src="assets/company-brain.js" defer></script>
 <script src="assets/prenota.js" defer></script>
 <script src="assets/chat.js" defer></script>
