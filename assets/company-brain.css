@@ -160,7 +160,6 @@
 .sw-go{fill:var(--navy)}.sw-got{font:600 11.5px var(--f-sans);fill:#fff}
 .sw-no{fill:#fff;stroke:#d4d7e4}.sw-not{font:600 11.5px var(--f-sans);fill:var(--ink)}
 @media(prefers-reduced-motion:reduce){.sw-kn{display:none}}
-.cb-flusso{display:none}
 .cb-svc span{font-size:13px;padding:8px 13px}
 /* disegno verticale (telefono): altezza sempre uguale, il contenuto resta centrato */
 .sw-vis:is([data-k="0"],[data-k="1"],[data-k="2"]) .sw-v .sw-main{transform:translateY(76px)}

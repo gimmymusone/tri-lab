@@ -70,3 +70,4 @@
   .pf-host.statico .pf-ch{display:flex}
   .pf-host.statico .pf-go{margin-top:auto}
 }
+@media(max-width:760px){#case-study .sec-head{margin-bottom:24px}}

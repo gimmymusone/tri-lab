@@ -56,9 +56,11 @@ const pt=a=>{const r=a*Math.PI/180;return[cx+R*Math.cos(r),cy+R*Math.sin(r)]};
 const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
 
 const TAIL=.8;
+let vw=0;
 /* altezza della sezione = scheda + un tratto di scroll per ogni passo */
 function measure(){
-  seg=Math.round(innerHeight*(phone()?.5:.62));
+  if(!phone())seg=Math.round(innerHeight*.62);
+  else if(vw!==innerWidth){vw=innerWidth;seg=Math.round(innerHeight*.4)} /* telefono: l'altezza cambia solo se cambia la larghezza. La barra di Safari che si apre e chiude spostava tutta la pagina */
   host.style.height=(ui.offsetHeight+seg*(N-1+TAIL))+'px'; /* TAIL: sosta in più sull'ultimo passo prima di passare alla sezione dopo */
 }
 /* dove deve stare la ruota in base allo scroll: ogni passo ha una sosta (la scheda resta ferma) e uno scatto */
@@ -123,6 +125,7 @@ addEventListener('resize',measure);
    Così anche uno scroll minimo porta al passo dopo e la ruota non resta mai ferma a metà. */
 let lastY=scrollY,dir=1,snapT=0;
 function snap(){
+  if(phone())return; /* telefono: si scorre liscio, la pagina non si muove da sola */
   const r=host.getBoundingClientRect(),top=parseFloat(getComputedStyle(ui).top)||0;
   if(r.top>top+1||r.bottom<innerHeight-1)return;               /* solo mentre la sezione è ferma sullo schermo */
   const s=target(),f=s-Math.floor(s);
@@ -154,7 +157,7 @@ addEventListener('wheel',e=>{if(e.deltaY&&!gesture(e.deltaY>0?1:-1,e,Math.abs(e.
 let ty=null,tdone=false;
 addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tdone=false},{passive:true});
 addEventListener('touchmove',e=>{
-  if(ty===null)return;const dy=ty-e.touches[0].clientY;if(Math.abs(dy)<6)return;
+  if(ty===null||phone())return;const dy=ty-e.touches[0].clientY;if(Math.abs(dy)<6)return;
   if(tdone){if(e.cancelable)e.preventDefault();return} /* lo swipe ha già fatto il suo passo: il resto del tocco non muove la pagina */
   if(Math.abs(dy)<40){if(gesture(dy>0?1:-1,e,0))return;ty=null;return} /* swipe di almeno 40 px = un passo */
   armed=true;acc=0;evT=0;

@@ -5,7 +5,6 @@
 const box = document.querySelector('#servizi .v5'); if (!box) return;
 const vis = box.querySelector('.v5-vis'), tabs = [...box.querySelectorAll('.v5-tabs button')], st = [...box.querySelectorAll('.cb2-st')], DUR = 7000;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const passi = [...document.querySelectorAll('#servizi .cb-flusso li')];
 let k = 0, t0 = performance.now(), hold = false, seen = false, last = performance.now();
 /* disegno a corsie: data-f = compare dalla scheda f, data-u = resta fino alla scheda u (1–5); l'ordine corre più veloce dopo il redesign */
 const parts = [...vis.querySelectorAll('[data-f]')], route = [...vis.querySelectorAll('.sw-tok animateMotion')], days = [...vis.querySelectorAll('.sw-okb')];
@@ -14,7 +13,6 @@ let cnt = [], visto = false;
 const count = on => { cnt.forEach(clearTimeout); const put = n => days.forEach(d => d.textContent = n + ' giorni');
   put(on ? 11 : 4); cnt = on ? [10,9,8,7,6,5,4].map((n,j) => setTimeout(() => put(n), 700 + j*320)) : []; };
 const go = i => { k = i; t0 = performance.now(); vis.dataset.k = i;
-  passi.forEach((p,j) => p.classList.toggle('on', j === i));
   parts.forEach(e => e.classList.toggle('off', !(i + 1 >= +e.dataset.f && (!e.dataset.u || i + 1 <= +e.dataset.u))));
   route.forEach(a => a.setAttribute('dur', i ? '3.2s' : '8s'));
   const prima = i === 1 && !visto && !reduce;
@@ -30,7 +28,7 @@ tabs.forEach((t,i) => {
 box.addEventListener('mouseenter', () => hold = true); box.addEventListener('mouseleave', () => hold = false);
 box.addEventListener('focusin', () => hold = true); box.addEventListener('focusout', () => hold = false);
 new IntersectionObserver(es => { seen = es[0].isIntersecting; }, {threshold:.35}).observe(box);
-const f = t => { const dt = t - last; last = t; if (hold || !seen || reduce || box.querySelector('.cb2-st.on .cb-det[open], .cb-flusso[open]')) t0 += dt;
+const f = t => { const dt = t - last; last = t; if (hold || !seen || reduce || box.querySelector('.cb2-st.on .cb-det[open]')) t0 += dt;
   const p = Math.min(1, (t - t0) / DUR);
   tabs.forEach((x,j) => x.querySelector('b').style.transform = 'scaleX('+(j < k ? 1 : j === k ? p : 0)+')');
   if (p >= 1) go((k + 1) % tabs.length); requestAnimationFrame(f); };

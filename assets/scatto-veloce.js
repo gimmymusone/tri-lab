@@ -1,6 +1,6 @@
 /* Scorrimento veloce dentro le sezioni a scatti (framework A3, portfolio): invece di passo per passo si salta alla sezione accanto.
    Veloce = più di FAST px di rotella/trackpad in WIN ms. Sono le due manopole da regolare se il salto scatta troppo presto o troppo tardi.
-   Sul telefono: uno swipe lungo e rapido (vedi sotto). Dopo il salto l'inerzia del trackpad viene assorbita. */
+   Solo rotella e trackpad: sul telefono lo scorrimento resta quello normale. Dopo il salto l'inerzia del trackpad viene assorbita. */
 (function(){
 'use strict';
 const FAST=600,WIN=140;
@@ -27,12 +27,4 @@ window.scattoVeloce=function(d,e,mag,host){
   if(log.reduce((a,x)=>a+x.m,0)<FAST)return false;
   e.preventDefault();salta(d,host);return true;
 };
-let y0=null,t0=0;
-addEventListener('touchstart',e=>{y0=e.touches[0].clientY;t0=performance.now()},{passive:true});
-addEventListener('touchend',e=>{
-  if(y0===null)return;const dy=y0-e.changedTouches[0].clientY,dt=performance.now()-t0;y0=null;
-  if(Math.abs(dy)<innerHeight*.35||dt>260||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const host=sezione();
-  if(host&&host.contains(e.target))setTimeout(()=>salta(dy>0?1:-1,host),30);
-},{passive:true});
 })();
